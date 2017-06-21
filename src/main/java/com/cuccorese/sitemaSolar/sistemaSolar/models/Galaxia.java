@@ -82,4 +82,12 @@ public class Galaxia {
 	public void setPeriodosOptimos(Integer periodosOptimos) {
 		this.periodosOptimos = periodosOptimos;
 	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
 }

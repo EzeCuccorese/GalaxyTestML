@@ -45,11 +45,13 @@ public interface SistemaPlanetarioService {
 	 * 
 	 * @param galaxia
 	 *            la galaxia que quiere avanzar un dia.
+	 * @param cantidadDias
+	 *            cantidad de dias que se quier avanzar los planetas.
 	 * @return la galaxia con el nuevo planeta.
 	 * @throws FaltanPlanetasException
 	 *             Si los planetas son menores a 3, no se puede avanzar el día, ya que se necesitan 3 para establecer
 	 *             las condiciones meteorologicas
 	 */
-	Galaxia avanzarDia(Galaxia galaxia) throws FaltanPlanetasException;
+	Galaxia avanzarXDias(Galaxia galaxia, Integer cantidadDias) throws FaltanPlanetasException;
 
 }

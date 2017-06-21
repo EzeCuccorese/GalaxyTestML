@@ -20,6 +20,7 @@ public class SistemaPlanetarioServiceImpl implements SistemaPlanetarioService {
 
 	@Autowired
 	SistemaPlanetarioRepository sistemaPlanetarioRepository;
+
 	/*
 	 * (non-Javadoc)
 	 * 
@@ -68,12 +69,12 @@ public class SistemaPlanetarioServiceImpl implements SistemaPlanetarioService {
 	 * sistemaSolar. models.Galaxia)
 	 */
 	@Override
-	public Galaxia avanzarDia(Galaxia galaxia) throws FaltanPlanetasException {
+	public Galaxia avanzarXDias(Galaxia galaxia, Integer cantidadDias) throws FaltanPlanetasException {
 		if (galaxia.getPlanetas().size() != 3) {
 			throw new FaltanPlanetasException();
 		}
 		for (Planeta planeta : galaxia.getPlanetas()) {
-			planeta.incrementarGradosPosicion();
+			planeta.incrementarGradosPosicion(cantidadDias);
 			Double coordX = planeta.getDistanciAlSol() * Math.cos(Math.toRadians(planeta.getPosicionActual()))
 					+ galaxia.getSol().getCoordenadas().getX();
 			Double coordY = planeta.getDistanciAlSol() * Math.sin(Math.toRadians(planeta.getPosicionActual()))
@@ -86,9 +87,7 @@ public class SistemaPlanetarioServiceImpl implements SistemaPlanetarioService {
 	}
 
 	public Galaxia avanzarAnio(Galaxia galaxia) throws FaltanPlanetasException {
-		for (int i = 0; i < 365; i++) {
-			this.avanzarDia(galaxia);
-		}
+		this.avanzarXDias(galaxia, 365);
 		return galaxia;
 	}
 

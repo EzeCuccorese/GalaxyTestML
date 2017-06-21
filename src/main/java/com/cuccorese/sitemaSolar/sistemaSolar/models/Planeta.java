@@ -66,15 +66,15 @@ public class Planeta extends Astro {
 		this.posicionActual = posicionActual;
 	}
 
-	public void incrementarGradosPosicion() {
+	public void incrementarGradosPosicion(Integer cantidadDias) {
 		if (this.sentidoGiro) {
-			this.posicionActual += velocidadAngular;
-			if (this.posicionActual > 360) {
+			this.posicionActual += (velocidadAngular * cantidadDias);
+			while (this.posicionActual > 360) {
 				this.posicionActual -= 360;
 			}
 		} else {
-			this.posicionActual -= velocidadAngular;
-			if (this.posicionActual < 0) {
+			this.posicionActual -= (velocidadAngular * cantidadDias);
+			while (this.posicionActual < 0) {
 				this.posicionActual += 360;
 			}
 		}
