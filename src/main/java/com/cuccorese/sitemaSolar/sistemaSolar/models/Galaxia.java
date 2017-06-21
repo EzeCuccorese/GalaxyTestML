@@ -2,8 +2,12 @@ package com.cuccorese.sitemaSolar.sistemaSolar.models;
 
 import java.util.List;
 
+//@Entity
 public class Galaxia {
-
+	
+//	@Id
+//	@GeneratedValue
+	private Long id;
 	/**
 	 * Nombre de la galaxia
 	 */

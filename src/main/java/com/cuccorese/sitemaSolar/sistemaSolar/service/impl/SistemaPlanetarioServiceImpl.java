@@ -1,8 +1,10 @@
-package com.cuccorese.sitemaSolar.sistemaSolar.bo.impl;
+package com.cuccorese.sitemaSolar.sistemaSolar.service.impl;
 
 import java.util.ArrayList;
 
-import com.cuccorese.sitemaSolar.sistemaSolar.bo.SistemaPlanetarioBO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import com.cuccorese.sitemaSolar.sistemaSolar.exceptions.FaltanPlanetasException;
 import com.cuccorese.sitemaSolar.sistemaSolar.exceptions.GalaxiaLlenaException;
 import com.cuccorese.sitemaSolar.sistemaSolar.models.Astro;
@@ -10,13 +12,18 @@ import com.cuccorese.sitemaSolar.sistemaSolar.models.ClimaEnum;
 import com.cuccorese.sitemaSolar.sistemaSolar.models.Galaxia;
 import com.cuccorese.sitemaSolar.sistemaSolar.models.Planeta;
 import com.cuccorese.sitemaSolar.sistemaSolar.models.Punto;
+import com.cuccorese.sitemaSolar.sistemaSolar.repository.SistemaPlanetarioRepository;
+import com.cuccorese.sitemaSolar.sistemaSolar.service.SistemaPlanetarioService;
 
-public class SistemaPlanetarioBOImpl implements SistemaPlanetarioBO {
+@Service
+public class SistemaPlanetarioServiceImpl implements SistemaPlanetarioService {
 
+	@Autowired
+	SistemaPlanetarioRepository sistemaPlanetarioRepository;
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see com.cuccorese.sitemaSolar.sistemaSolar.bo.SistemaPlanetariosBO#crearGalaxia(java.lang.String,
+	 * @see com.cuccorese.sitemaSolar.sistemaSolar.service.SistemaPlanetariosBO#crearGalaxia(java.lang.String,
 	 * java.lang.String, com.cuccorese.sitemaSolar.sistemaSolar.models.Punto)
 	 */
 	@Override
@@ -29,7 +36,8 @@ public class SistemaPlanetarioBOImpl implements SistemaPlanetarioBO {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see com.cuccorese.sitemaSolar.sistemaSolar.bo.SistemaPlanetariosBO#agregarPlaneta(com.cuccorese.sitemaSolar.
+	 * @see
+	 * com.cuccorese.sitemaSolar.sistemaSolar.service.SistemaPlanetariosBO#agregarPlaneta(com.cuccorese.sitemaSolar.
 	 * sistemaSolar.models.Galaxia, java.lang.String, java.lang.Double, java.lang.Double, java.lang.Boolean)
 	 */
 	@Override
@@ -56,9 +64,8 @@ public class SistemaPlanetarioBOImpl implements SistemaPlanetarioBO {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see
-	 * com.cuccorese.sitemaSolar.sistemaSolar.bo.SistemaPlanetariosBO#avanzarDia(com.cuccorese.sitemaSolar.sistemaSolar.
-	 * models.Galaxia)
+	 * @see com.cuccorese.sitemaSolar.sistemaSolar.service.SistemaPlanetariosBO#avanzarDia(com.cuccorese.sitemaSolar.
+	 * sistemaSolar. models.Galaxia)
 	 */
 	@Override
 	public Galaxia avanzarDia(Galaxia galaxia) throws FaltanPlanetasException {
@@ -75,6 +82,13 @@ public class SistemaPlanetarioBOImpl implements SistemaPlanetarioBO {
 		}
 		this.establecerClima(galaxia);
 
+		return galaxia;
+	}
+
+	public Galaxia avanzarAnio(Galaxia galaxia) throws FaltanPlanetasException {
+		for (int i = 0; i < 365; i++) {
+			this.avanzarDia(galaxia);
+		}
 		return galaxia;
 	}
 

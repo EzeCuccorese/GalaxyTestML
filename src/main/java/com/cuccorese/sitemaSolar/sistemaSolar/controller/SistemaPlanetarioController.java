@@ -6,15 +6,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.cuccorese.sitemaSolar.sistemaSolar.bo.SistemaPlanetarioBO;
 import com.cuccorese.sitemaSolar.sistemaSolar.models.Galaxia;
 import com.cuccorese.sitemaSolar.sistemaSolar.models.Punto;
+import com.cuccorese.sitemaSolar.sistemaSolar.service.SistemaPlanetarioService;
 
 @RestController("/sistemaPlanetario")
 public class SistemaPlanetarioController {
 
 	@Autowired
-	SistemaPlanetarioBO sistemaPlanetario;
+	SistemaPlanetarioService sistemaPlanetario;
 
 	@RequestMapping("/crearGalaxia/${nombreGalaxia}")
 	@ResponseBody

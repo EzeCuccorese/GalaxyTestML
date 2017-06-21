@@ -1,11 +1,11 @@
-package com.cuccorese.sitemaSolar.sistemaSolar.bo;
+package com.cuccorese.sitemaSolar.sistemaSolar.service;
 
 import com.cuccorese.sitemaSolar.sistemaSolar.exceptions.FaltanPlanetasException;
 import com.cuccorese.sitemaSolar.sistemaSolar.exceptions.GalaxiaLlenaException;
 import com.cuccorese.sitemaSolar.sistemaSolar.models.Galaxia;
 import com.cuccorese.sitemaSolar.sistemaSolar.models.Punto;
 
-public interface SistemaPlanetarioBO {
+public interface SistemaPlanetarioService {
 
 	/**
 	 * Crea una nueva galaxia con su sol y el punto de coordenadas de donde se encuentra el sol en el palno.
