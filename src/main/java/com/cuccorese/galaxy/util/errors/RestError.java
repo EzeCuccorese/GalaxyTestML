@@ -1,5 +1,7 @@
 package com.cuccorese.galaxy.util.errors;
 
+import java.util.Date;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpStatus;
 
@@ -28,17 +30,26 @@ public class RestError {
 	@JsonInclude(value = Include.NON_NULL)
 	private ErrorType errorType;
 
+	@JsonInclude(value = Include.NON_NULL)
+	private String path;
+
+	@JsonInclude(value = Include.NON_NULL)
+	private Date time;
+
 	/**
 	 * A verbose description of the problem
 	 */
 	@JsonInclude(value = Include.NON_NULL)
 	private String description;
 
-	public RestError(HttpStatus status, ErrorType errorType, String exceptionDescription, String apiErrorDescription) {
+	public RestError(HttpStatus status, ErrorType errorType, String exceptionDescription, String apiErrorDescription,
+			Date time, String path) {
 		this.status = status;
 		this.errorType = errorType;
 		this.description = StringUtils.isNotEmpty(exceptionDescription)
 				? exceptionDescription + " - " + apiErrorDescription : apiErrorDescription;
+		this.time = time;
+		this.path = path;
 	}
 
 	public HttpStatus getStatus() {
@@ -63,6 +74,22 @@ public class RestError {
 
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	public String getPath() {
+		return path;
+	}
+
+	public void setPath(String path) {
+		this.path = path;
+	}
+
+	public Date getTime() {
+		return time;
+	}
+
+	public void setTime(Date time) {
+		this.time = time;
 	}
 
 }

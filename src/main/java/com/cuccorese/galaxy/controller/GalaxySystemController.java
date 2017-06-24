@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.cuccorese.galaxy.model.Galaxy;
 import com.cuccorese.galaxy.model.Coordinate;
+import com.cuccorese.galaxy.model.Galaxy;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 
 /**
@@ -19,7 +19,7 @@ import com.cuccorese.galaxy.service.GalaxySystemService;
  *
  */
 @RestController
-@RequestMapping(value = "/api/galaxySystem/")
+@RequestMapping(value = "/api/galaxySystem")
 public class GalaxySystemController {
 
 	@Autowired

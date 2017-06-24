@@ -12,6 +12,7 @@ import javax.persistence.Id;
  */
 @Entity
 public class Coordinate {
+
 	@Id
 	@GeneratedValue
 	private Long id;
@@ -23,6 +24,9 @@ public class Coordinate {
 	 * Ordinates
 	 */
 	private Double y;
+
+	public Coordinate() {
+	}
 
 	public Coordinate(Double x, Double y) {
 		this.setX(x);
