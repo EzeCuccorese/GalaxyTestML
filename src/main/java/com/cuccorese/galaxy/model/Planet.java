@@ -32,6 +32,9 @@ public class Planet extends Star {
 	 */
 	private Double actualPosition;
 
+	public Planet() {
+	}
+
 	public Planet(String name, Double distanceToSun, Coordinate coordinates, Double angularVelocity, Boolean rotation) {
 		super(name, coordinates);
 		this.setDistanceToSun(distanceToSun);

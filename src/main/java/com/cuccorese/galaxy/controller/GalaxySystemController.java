@@ -21,14 +21,14 @@ import com.cuccorese.galaxy.service.GalaxySystemService;
  *
  */
 @RestController
-@RequestMapping(value = "/api/galaxySystemService")
+@RequestMapping(value = "/api/galaxySystem")
 public class GalaxySystemController {
 
 	@Autowired
 	GalaxySystemService galaxySystemService;
 
-	@RequestMapping(value = "/create", method = RequestMethod.PUT)
 	@ResponseBody
+	@RequestMapping(value = "/create", method = RequestMethod.PUT)
 	public Galaxy createGalaxy(@RequestParam(value = "galaxyName") String galaxyName,
 			@RequestParam(value = "sunName", defaultValue = "Sun") String sunName,
 			@RequestBody Coordinate sunCoordinates) {
@@ -36,6 +36,8 @@ public class GalaxySystemController {
 		return galaxySystemService.createGalaxy(galaxyName, sunName, sunCoordinates);
 	}
 
+	@ResponseBody
+	@RequestMapping(value = "/findAll", method = RequestMethod.GET)
 	public List<Galaxy> findAll() {
 		return galaxySystemService.findAll();
 	}

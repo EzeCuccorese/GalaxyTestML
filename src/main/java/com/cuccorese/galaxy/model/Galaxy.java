@@ -50,6 +50,9 @@ public class Galaxy {
 	private Integer periodsOfRain = 0;
 	private Integer periodsOfOptimalConditions = 0;
 
+	public Galaxy() {
+	}
+
 	public Galaxy(String Name, Star sun, List<Planet> planets) {
 		this.name = Name;
 		this.sun = sun;

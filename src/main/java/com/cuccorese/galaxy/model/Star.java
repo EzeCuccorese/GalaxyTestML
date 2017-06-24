@@ -28,6 +28,9 @@ public class Star {
 	@OneToOne(cascade = { CascadeType.ALL })
 	private Coordinate coordinate;
 
+	public Star() {
+	}
+
 	public Star(String name, Coordinate coordinate) {
 		this.name = name;
 		this.coordinate = coordinate;
