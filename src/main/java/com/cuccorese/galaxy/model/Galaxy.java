@@ -9,8 +9,6 @@ import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 /**
  * This model described a Galaxy system.
  * 
@@ -22,7 +20,6 @@ public class Galaxy {
 
 	@Id
 	@GeneratedValue
-	@JsonIgnore
 	private Long id;
 	/**
 	 * name of galaxy

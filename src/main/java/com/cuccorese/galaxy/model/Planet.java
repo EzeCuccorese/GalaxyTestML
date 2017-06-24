@@ -3,7 +3,7 @@ package com.cuccorese.galaxy.model;
 import javax.persistence.Entity;
 
 /**
- * This moldel described a planet
+ * This model described a planet
  * 
  * @author Ezequiel Cuccorese
  *

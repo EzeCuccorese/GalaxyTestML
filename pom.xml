@@ -49,6 +49,15 @@
 			<artifactId>postgresql</artifactId>
 		</dependency>
 
+		<!-- Lombok framework, for Getters/Setters, Equals, toString, and more 
+			feature definitions. -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<scope>provided</scope>
+		</dependency>
+
+
 		<!-- Other dependencies -->
 		<dependency>
 			<groupId>org.apache.commons</groupId>
