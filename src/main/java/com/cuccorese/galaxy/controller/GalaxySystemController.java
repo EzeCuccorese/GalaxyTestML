@@ -1,5 +1,7 @@
 package com.cuccorese.galaxy.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,17 +21,22 @@ import com.cuccorese.galaxy.service.GalaxySystemService;
  *
  */
 @RestController
-@RequestMapping(value = "/api/galaxySystem")
+@RequestMapping(value = "/api/galaxySystemService")
 public class GalaxySystemController {
 
 	@Autowired
-	GalaxySystemService galaxySystem;
+	GalaxySystemService galaxySystemService;
 
 	@RequestMapping(value = "/create", method = RequestMethod.PUT)
 	@ResponseBody
 	public Galaxy createGalaxy(@RequestParam(value = "galaxyName") String galaxyName,
-			@RequestParam(value = "sunName", defaultValue = "Sun") String sunName, @RequestBody Coordinate sunCoordinates) {
+			@RequestParam(value = "sunName", defaultValue = "Sun") String sunName,
+			@RequestBody Coordinate sunCoordinates) {
 
-		return galaxySystem.crearGalaxia(galaxyName, sunName, sunCoordinates);
+		return galaxySystemService.createGalaxy(galaxyName, sunName, sunCoordinates);
+	}
+
+	public List<Galaxy> findAll() {
+		return galaxySystemService.findAll();
 	}
 }

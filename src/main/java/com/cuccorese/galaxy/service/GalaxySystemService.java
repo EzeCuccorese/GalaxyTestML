@@ -1,57 +1,69 @@
 package com.cuccorese.galaxy.service;
 
+import java.util.List;
+
 import com.cuccorese.galaxy.exceptions.FullGalaxyException;
 import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
-import com.cuccorese.galaxy.model.Galaxy;
 import com.cuccorese.galaxy.model.Coordinate;
+import com.cuccorese.galaxy.model.Galaxy;
 
+/**
+ * That interface create a galaxy and administered its stars
+ * 
+ * @author Ezequiel Cuccorese
+ *
+ */
 public interface GalaxySystemService {
 
 	/**
-	 * Crea una nueva galaxy con su sun y el punto de coordinates de donde se encuentra el sun en el palno.
+	 * create a new galaxy with its sun and the coordinates of the sun in the Cartesian plane.
 	 * 
-	 * @param NameGalaxia
+	 * @param nameGalaxia
 	 *            Name of galaxy.
 	 * @param NameSun
-	 *            Name del sun.
+	 *            Name of sun.
 	 * @param coordinatesSun
-	 *            coordinates del sun.
-	 * @return devuelve una nueva galaxy.
+	 *            coordinates of sun.
+	 * @return the new galaxy created.
 	 */
-	Galaxy crearGalaxia(String NameGalaxia, String NameSun, Coordinate coordinatesSun);
+	Galaxy createGalaxy(String nameGalaxia, String NameSun, Coordinate coordinatesSun);
 
 	/**
-	 * Agrega un planet a la galaxy.
+	 * Add a planet to galaxy.
 	 * 
-	 * @param galaxy
-	 *            la galaxy.
-	 * @param NamePlanet
-	 *            Name del planet.
+	 * @param galaxyId
+	 *            id to look for the galaxy
+	 * @param namePlanet
+	 *            name of planet.
 	 * @param distanceToSun
-	 *            la distancia al sun.
+	 *            the distance of planet to the sun.
 	 * @param angularVelocity
-	 *            su movimiento circular uniforme.
+	 *            the angular velocity of planet per day.
 	 * @param rotation
-	 *            el sentido del giro. True: horario, False: anti-horario.
-	 * @return la galaxy con el nuevo planet.
+	 *            Direction of rotation of the planet. True: Schedule, False: Counterclockwise.
+	 * @return the galaxy with the planet added
 	 * @throws FullGalaxyException
-	 *             si la galaxy tiene 3 planets arroja un error de que la galaxy esta llena.
+	 *             if the galaxy is full (3 planet) throws the exception
 	 */
-	Galaxy agregarPlanet(Galaxy galaxy, String NamePlanet, Double distanceToSun, Double angularVelocity,
+	Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
 			Boolean rotation) throws FullGalaxyException;
 
 	/**
-	 * Avanza un dia en la galaxy. Actualiza el clima of galaxy.
+	 * Go ahead one day in the galaxy. Update the weather of galaxy.
 	 * 
-	 * @param galaxy
-	 *            la galaxy que quiere avanzar un dia.
-	 * @param cantidadDias
-	 *            cantidad de dias que se quier avanzar los planets.
-	 * @return la galaxy con el nuevo planet.
+	 * @param galaxyId
+	 *            id to look for the galaxy
+	 * @param amountOfDays
+	 *            Number of days to advance.
+	 * @return the galaxy with the new weather conditions.
 	 * @throws MissingPlanetsException
-	 *             Si los planets son menores a 3, no se puede avanzar el día, ya que se necesitan 3 para establecer
-	 *             las condiciones meteorologicas
+	 *             If the planets is minor to 3, throws the exceptions. The galaxy need 3 planets to calculate its
+	 *             weather conditions
 	 */
-	Galaxy avanzarXDias(Galaxy galaxy, Integer cantidadDias) throws MissingPlanetsException;
+	Galaxy daysToAdvance(Long galaxyId, Integer amountOfDays) throws MissingPlanetsException;
+
+	Galaxy avanceOneYear(Long galaxyId) throws MissingPlanetsException;
+
+	List<Galaxy> findAll();
 
 }
