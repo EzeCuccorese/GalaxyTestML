@@ -7,10 +7,12 @@ import com.cuccorese.galaxy.model.Galaxy;
 import com.cuccorese.galaxy.model.Planet;
 import com.cuccorese.galaxy.model.Star;
 import com.cuccorese.galaxy.model.Weather;
+import com.cuccorese.galaxy.model.ForecastHistory;
 import com.cuccorese.galaxy.repository.GalaxySystemRepository;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import com.cuccorese.galaxy.util.geometry.GeometryUtils;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -75,35 +77,48 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      * models.Galaxia)
      */
     @Override
-    public Galaxy daysToAdvance(Long galaxyId, Integer amountOfDays) throws MissingPlanetsException {
-        Galaxy galaxy = galaxySystemRepository.findOne(galaxyId);
+    public Galaxy avanceOneDay(Long galaxyId) throws MissingPlanetsException {
+        Galaxy galaxy = galaxyId == -1 ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+
         if (galaxy.getPlanets().size() != 3) {
             throw new MissingPlanetsException();
         }
-        galaxy.getPlanets().stream().map((planet) -> {
-            planet.incrementPositionByDays(amountOfDays);
 
+        galaxy.getPlanets().stream().map((planet) -> {
+            incrementADayInPlanet(planet);
             return planet;
         }).forEachOrdered((planet) -> {
-            Double coordX = planet.getDistanceToSun() * Math.cos(Math.toRadians(planet.getActualPosition())) +
-                    galaxy.getSun().getCoordinate().getLongitude();
-            Double coordY = planet.getDistanceToSun() * Math.sin(Math.toRadians(planet.getActualPosition())) +
-                    galaxy.getSun().getCoordinate().getLatitude();
-            planet.setCoordinate(new Coordinate(coordX, coordY));
+
+            planet.setCoordinate(GeometryUtils.moveTheCirclePoint(planet.getDistanceToSun(), planet.getAnglePosition(),
+                    galaxy.getSun().getCoordinate()));
+
         });
+
         this.setWeather(galaxy);
 
         return galaxy;
     }
 
     @Override
-    public Galaxy avanceOneYear(Long galaxyId) throws MissingPlanetsException {
-        return this.daysToAdvance(galaxyId, 365);
-    }
-
-    @Override
     public List<Galaxy> findAll() {
         return (List<Galaxy>) galaxySystemRepository.findAll();
+    }
+
+    private void incrementADayInPlanet(Planet planet) {
+        if (planet.getRotation()) {
+
+            planet.setAnglePosition(planet.getAnglePosition() + planet.getAngularVelocity());
+
+            while (planet.getAnglePosition() > 360) {
+                planet.setAnglePosition(planet.getAnglePosition() - 360);
+            }
+        } else {
+            planet.setAnglePosition(planet.getAnglePosition() - planet.getAngularVelocity());
+
+            while (planet.getAnglePosition() < 0) {
+                planet.setAnglePosition(planet.getAnglePosition() + 360);
+            }
+        }
     }
 
     /**
@@ -117,28 +132,45 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         final Coordinate coordinate3 = galaxy.getPlanets().get(2).getCoordinate();
         final Coordinate coordinateSun = galaxy.getSun().getCoordinate();
 
+        Double perimeter = 0.0;
         //TODO: verificar que funcione cada cuenta matematica. 
         if (GeometryUtils.collinear(coordinate1, coordinate2, coordinate3) && GeometryUtils.collinear(coordinate1,
                 coordinate2, coordinateSun)) {
+            //Cuando los tres planetas estan alineados entre si y a su vez alineados con respecto al sol, 
+            //el sistema solar experimenta un periodo de sequia.
             galaxy.setActualWeather(Weather.DROUGHT);
             galaxy.setPeriodsOfDrought((galaxy.getPeriodsOfDrought() + 1));
-     
+
         } else if (GeometryUtils.collinear(coordinate1, coordinate2, coordinate3)) {
+            //Las condiciones optimas de presion y temperatura se dan cuando los tres planetas estan
+            //alineados entre si pero no estan alineados con el sol.
             galaxy.setPeriodsOfOptimalConditions(galaxy.getPeriodsOfOptimalConditions() + 1);
             galaxy.setActualWeather(Weather.OPTIMAL_CONDITIONS);
 
         } else if (GeometryUtils.isSunIntoTheTriangle(coordinate1, coordinate2, coordinate3, coordinateSun)) {
+            //Cuando los tres planetas no estan alineados, forman entre si un triangulo. Es sabido que en el momento 
+            //en el que el sol se encuentra dentro del triangulo, el sistema solar experimenta un periodo de lluvia, 
+            //teniendo este, un pico de intensidad cuando el perimetro del triangulo esta en su maximo.
 
-            Double perimeter = GeometryUtils.calculatePerimeter(coordinate1, coordinate2, coordinate3);
+            perimeter = GeometryUtils.calculatePerimeter(coordinate1, coordinate2, coordinate3);
 
             galaxy.setPeriodsOfRain(galaxy.getPeriodsOfRain() + 1);
 
-            if (isMajorPerimetre(galaxy)) {
+            if (isMajorPerimetre(galaxy, perimeter)) {
                 galaxy.setActualWeather(Weather.HEAVY_RAINS);
             } else {
                 galaxy.setActualWeather(Weather.RAINS);
             }
         }
+        ForecastHistory forecastHistory = new ForecastHistory();
+
+        forecastHistory.setDayNumber(galaxy.getActualDay());
+        forecastHistory.setPerimetre(perimeter);
+        forecastHistory.setWeather(galaxy.getActualWeather());
+        galaxy.getForecastHistory().add(forecastHistory);
+
+        galaxySystemRepository.save(galaxy);
+
     }
 
     /**
@@ -148,9 +180,15 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      *
      * @return true/false
      */
-    private Boolean isMajorPerimetre(Galaxy galaxy) {
-        // TODO Averiguar como sacar el triangulo de mayor perimetro.
-        return false;
+    private Boolean isMajorPerimetre(Galaxy galaxy, Double perimeter) {
+
+        for (ForecastHistory forecast : galaxy.getForecastHistory()) {
+            if (forecast.getPerimetre() != 0 && perimeter > forecast.getPerimetre()) {
+                forecast.setWeather(Weather.RAINS);
+                return Boolean.TRUE;
+            }
+        }
+        return Boolean.FALSE;
     }
 
 }

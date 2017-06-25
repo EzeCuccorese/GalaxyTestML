@@ -1,6 +1,7 @@
 package com.cuccorese.galaxy.model;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.CascadeType;
@@ -47,8 +48,9 @@ public class Galaxy implements Serializable {
     private Weather actualWeather;
 
     @OneToMany(cascade = {CascadeType.ALL})
-    private List<WeatherHistory> weatherHistory;
+    private List<ForecastHistory> forecastHistory = new ArrayList<>();
 
+    private Integer actualDay = 0;
     private Integer periodsOfDrought = 0;
     private Integer periodsOfRain = 0;
     private Integer periodsOfOptimalConditions = 0;

@@ -1,8 +1,17 @@
 package com.cuccorese.galaxy;
 
+import com.cuccorese.galaxy.model.Coordinate;
+import com.cuccorese.galaxy.model.Galaxy;
+import com.cuccorese.galaxy.model.Planet;
+import com.cuccorese.galaxy.service.impl.GalaxySystemServiceImpl;
+import javafx.application.Application;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.context.annotation.Bean;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
@@ -10,7 +19,27 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @EnableJpaRepositories(basePackages = {"com.cuccorese.galaxy.repository"})
 public class SolarSystemApplication {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(SolarSystemApplication.class);
+
     public static void main(String[] args) {
         SpringApplication.run(SolarSystemApplication.class, args);
+    }
+
+    @Bean
+    public CommandLineRunner demo(GalaxySystemServiceImpl service) {
+        return (args) -> {
+            Galaxy galaxy = service.createGalaxy("Galaxia Mercadera", "SunStart", new Coordinate(0.0, 0.0));
+            //El planeta Ferengi se desplaza con una velocidad angular de 1 grados/dia en sentido
+            //horario. Su distancia con respecto al sol es de 500Km.
+            galaxy = service.addPlanetToGalaxy(-1L, "Ferengi", 500.0, 1.0, Boolean.TRUE);
+
+            //El planeta Betasoide se desplaza con una velocidad angular de 3 grados / día en sentido horario. 
+            //Su distancia con respecto al sol es de 2000Km.
+            galaxy = service.addPlanetToGalaxy(-1L, "Betasoide", 2000.0, 4.0, Boolean.TRUE);
+
+            //El planeta Vulcano se desplaza con una velocidad angular de 5 grados / día 
+            //en sentido anti­horario, su distancia con respecto al sol es de 1000Km.
+            galaxy = service.addPlanetToGalaxy(-1L, "Vulcano", 1000.0, 5.0, Boolean.FALSE);
+        };
     }
 }

@@ -46,14 +46,11 @@ public interface GalaxySystemService {
      * Go ahead one day in the galaxy. Update the weather of galaxy.
      *
      * @param galaxyId id to look for the galaxy
-     * @param amountOfDays Number of days to advance.
      * @return the galaxy with the new weather conditions.
      * @throws MissingPlanetsException If the planets is minor to 3, throws the
      * exceptions. The galaxy need 3 planets to calculate its weather conditions
      */
-    Galaxy daysToAdvance(Long galaxyId, Integer amountOfDays) throws MissingPlanetsException;
-
-    Galaxy avanceOneYear(Long galaxyId) throws MissingPlanetsException;
+    Galaxy avanceOneDay(Long galaxyId) throws MissingPlanetsException;
 
     List<Galaxy> findAll();
 

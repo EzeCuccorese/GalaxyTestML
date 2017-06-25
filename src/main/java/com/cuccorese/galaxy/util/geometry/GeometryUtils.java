@@ -7,6 +7,7 @@ package com.cuccorese.galaxy.util.geometry;
 
 import com.cuccorese.galaxy.model.Coordinate;
 import com.cuccorese.galaxy.model.Galaxy;
+import com.cuccorese.galaxy.model.Planet;
 
 /**
  *
@@ -92,5 +93,10 @@ public class GeometryUtils {
         return (orientationTrianglePlanets < 0 && orientationABSun < 0 && orientationBCSun < 0 && orientationCASun < 0) ||
                 (orientationTrianglePlanets >= 0 && orientationABSun >= 0 && orientationBCSun >= 0 &&
                 orientationCASun >= 0);
+    }
+
+    public static Coordinate moveTheCirclePoint(Double radio, Double actualAngle, Coordinate centralPoint) {
+        return new Coordinate(radio * Math.cos(Math.toRadians(actualAngle)) + centralPoint.getLongitude(),
+                radio * Math.sin(Math.toRadians(actualAngle)) + centralPoint.getLatitude());
     }
 }

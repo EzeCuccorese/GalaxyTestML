@@ -12,32 +12,29 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @Entity
-@EqualsAndHashCode(callSuper=false)
+@EqualsAndHashCode(callSuper = false)
 public class Planet extends Star {
 
     /**
-     * It is used to measure the distance of the planet to the sun (radio of
-     * orbit). This distance is set at the creation of the planet and can not be
-     * modified.
+     * It is used to measure the distance of the planet to the sun (radio of orbit). This distance is set at the
+     * creation of the planet and can not be modified.
      */
     private Double distanceToSun;
 
     /**
-     * Constant angular velocity with which the planet moves by day. It does not
-     * vary in this sunar system.
+     * Constant angular velocity with which the planet moves by day. It does not vary in this sunar system.
      */
     private Double angularVelocity;
 
     /**
-     * Direction of rotation of the planet. True: Schedule, False:
-     * Counterclockwise.
+     * Direction of rotation of the planet. True: Schedule, False: Counterclockwise.
      */
     private Boolean rotation;
 
     /**
      * Actual position in degree.
      */
-    private Double actualPosition;
+    private Double anglePosition;
 
     public Planet() {
     }
@@ -47,24 +44,7 @@ public class Planet extends Star {
         this.setDistanceToSun(distanceToSun);
         this.setAngularVelocity(angularVelocity);
         this.setRotation(rotation);
-        this.setActualPosition(0.0);
-        if (!this.getRotation()) {
-            this.setActualPosition(365.0);
-        }
-    }
-
-    public void incrementPositionByDays(Integer days) {
-        if (this.getRotation()) {
-            this.setActualPosition(this.getActualPosition() + (getAngularVelocity() * days));
-            while (this.getActualPosition() > 360) {
-                this.setActualPosition(this.getActualPosition() - 360);
-            }
-        } else {
-            this.setActualPosition(this.getActualPosition() - (getAngularVelocity() * days));
-            while (this.getActualPosition() < 0) {
-                this.setActualPosition(this.getActualPosition() + 360);
-            }
-        }
+        this.anglePosition = this.getRotation() ? 0.0 : 365.0;
     }
 
 }
