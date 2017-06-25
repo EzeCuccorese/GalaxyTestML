@@ -5,16 +5,16 @@ import com.cuccorese.galaxy.util.errors.ApiError;
 /**
  * Api exception for cath all errors for the front client.
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 public class ApiException extends Exception {
 
     private static final long serialVersionUID = 1104306672939965560L;
 
-    private ApiError errorType;
+    private final ApiError errorType;
 
-    private String description;
+    private final String description;
 
     public ApiException(ApiError apiError, Throwable cause) {
         super(buildErrorMessage(apiError), cause);

@@ -2,15 +2,17 @@ package com.cuccorese.galaxy.model;
 
 import javax.persistence.Entity;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * This model described a planet
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 @Data
 @Entity
+@EqualsAndHashCode(callSuper=false)
 public class Planet extends Star {
 
     /**

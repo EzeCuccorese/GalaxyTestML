@@ -1,5 +1,6 @@
 package com.cuccorese.galaxy.model;
 
+import java.io.Serializable;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -11,12 +12,12 @@ import lombok.Data;
 /**
  * This model defined a general Star for the galaxy.
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 @Entity
 @Data
-public class Star {
+public class Star implements Serializable {
 
     @Id
     @GeneratedValue

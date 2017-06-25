@@ -5,7 +5,7 @@ import com.cuccorese.galaxy.util.errors.GeneralErrors;
 /**
  * Throws the exception when the galaxy is full
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 public class FullGalaxyException extends ApiException {

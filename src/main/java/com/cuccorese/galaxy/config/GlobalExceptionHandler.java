@@ -28,7 +28,7 @@ import com.cuccorese.galaxy.util.errors.RestError;
 /**
  * Provide centralized exception handling across all Controller.
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 @ResponseBody

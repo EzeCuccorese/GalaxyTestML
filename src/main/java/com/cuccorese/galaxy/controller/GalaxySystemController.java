@@ -17,7 +17,7 @@ import com.cuccorese.galaxy.service.GalaxySystemService;
 /**
  * Input controller for create galaxy, put planets
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 @RestController

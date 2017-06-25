@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 /**
  * Manage the messages for the application.
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 @Component

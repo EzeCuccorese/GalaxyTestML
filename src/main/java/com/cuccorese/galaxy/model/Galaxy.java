@@ -1,5 +1,6 @@
 package com.cuccorese.galaxy.model;
 
+import java.io.Serializable;
 import java.util.List;
 
 import javax.persistence.CascadeType;
@@ -13,12 +14,12 @@ import lombok.Data;
 /**
  * This model described a Galaxy system.
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 @Entity
 @Data
-public class Galaxy {
+public class Galaxy implements Serializable {
 
     @Id
     @GeneratedValue
@@ -45,6 +46,7 @@ public class Galaxy {
      */
     private Weather actualWeather;
 
+    @OneToMany(cascade = {CascadeType.ALL})
     private List<WeatherHistory> weatherHistory;
 
     private Integer periodsOfDrought = 0;

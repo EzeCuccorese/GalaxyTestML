@@ -10,7 +10,7 @@ import com.cuccorese.galaxy.model.Galaxy;
 /**
  * That interface create a galaxy and administered its stars
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 public interface GalaxySystemService {

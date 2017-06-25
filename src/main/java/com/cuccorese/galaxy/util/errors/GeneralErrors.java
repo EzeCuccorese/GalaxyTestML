@@ -5,7 +5,7 @@ package com.cuccorese.galaxy.util.errors;
  * is the first letter of each word and a number that continue with the
  * numbering.
  *
- * @author Ezequiel Cuccorese
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
  */
 public enum GeneralErrors implements ApiError {
@@ -17,9 +17,9 @@ public enum GeneralErrors implements ApiError {
     FULL_GALAXY(ErrorType.BUSINESS_ERROR, "En la galaxy suno entran 3 planets y esta llena."),
     MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "En la galaxy suno entran 3 planets y esta llena.");
 
-    private ErrorType tipoError;
+    private final ErrorType tipoError;
 
-    private String descripcion;
+    private final String descripcion;
 
     private GeneralErrors(ErrorType tipoError, String descripcion) {
         this.tipoError = tipoError;
