@@ -11,15 +11,15 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 
 /**
  * Serializa {@link HttpStatus} usando el valor en lugar del Name.
- * 
+ *
  * @author Ezequiel
  *
  */
 public class HttpStatusCodeSerializer extends JsonSerializer<HttpStatus> {
 
-	@Override
-	public void serialize(HttpStatus value, JsonGenerator generator, SerializerProvider serializers)
-			throws IOException, JsonProcessingException {
-		generator.writeNumber(value.value());
-	}
+    @Override
+    public void serialize(HttpStatus value, JsonGenerator generator, SerializerProvider serializers)
+            throws IOException, JsonProcessingException {
+        generator.writeNumber(value.value());
+    }
 }

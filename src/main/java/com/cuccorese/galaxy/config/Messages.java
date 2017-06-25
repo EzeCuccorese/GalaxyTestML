@@ -11,25 +11,25 @@ import org.springframework.stereotype.Component;
 
 /**
  * Manage the messages for the application.
- * 
+ *
  * @author Ezequiel Cuccorese
  *
  */
 @Component
 public class Messages {
 
-	@Autowired
-	private MessageSource messageSource;
+    @Autowired
+    private MessageSource messageSource;
 
-	private MessageSourceAccessor accessor;
+    private MessageSourceAccessor accessor;
 
-	@PostConstruct
-	private void init() {
-		accessor = new MessageSourceAccessor(messageSource, Locale.US);
-	}
+    @PostConstruct
+    private void init() {
+        accessor = new MessageSourceAccessor(messageSource, Locale.US);
+    }
 
-	public String get(String code) {
-		return accessor.getMessage(code);
-	}
+    public String get(String code) {
+        return accessor.getMessage(code);
+    }
 
 }

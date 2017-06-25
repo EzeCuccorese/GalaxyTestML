@@ -4,8 +4,7 @@ package com.cuccorese.sunSystem;
 //@SpringBootTest
 public class SolarSystemApplicationTests {
 
-	// @Test
-	// public void contextLoads() {
-	// }
-
+    // @Test
+    // public void contextLoads() {
+    // }
 }

@@ -15,45 +15,46 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 /**
- * Any {@link ApiException} is translated to this class in order to be serialized and reported to the client
- * 
+ * Any {@link ApiException} is translated to this class in order to be
+ * serialized and reported to the client
+ *
  * @author Ezequiel
  *
  */
 @JsonInclude(value = Include.NON_NULL)
 @Data
 @ToString
-@EqualsAndHashCode(of = { "mail", "password" })
+@EqualsAndHashCode(of = {"mail", "password"})
 public class RestError {
 
-	/**
-	 * The HTTP status code reported to the client as a result of the operation
-	 */
-	@JsonSerialize(using = HttpStatusCodeSerializer.class)
-	public HttpStatus status;
+    /**
+     * The HTTP status code reported to the client as a result of the operation
+     */
+    @JsonSerialize(using = HttpStatusCodeSerializer.class)
+    public HttpStatus status;
 
-	/**
-	 * Why the API call failed
-	 */
-	private ErrorType errorType;
+    /**
+     * Why the API call failed
+     */
+    private ErrorType errorType;
 
-	private String path;
+    private String path;
 
-	private Date time;
+    private Date time;
 
-	/**
-	 * A verbose description of the problem
-	 */
-	private String description;
+    /**
+     * A verbose description of the problem
+     */
+    private String description;
 
-	public RestError(HttpStatus status, ErrorType errorType, String exceptionDescription, String apiErrorDescription,
-			Date time, String path) {
-		this.status = status;
-		this.errorType = errorType;
-		this.description = StringUtils.isNotEmpty(exceptionDescription)
-				? exceptionDescription + " - " + apiErrorDescription : apiErrorDescription;
-		this.time = time;
-		this.path = path;
-	}
+    public RestError(HttpStatus status, ErrorType errorType, String exceptionDescription, String apiErrorDescription,
+            Date time, String path) {
+        this.status = status;
+        this.errorType = errorType;
+        this.description = StringUtils.isNotEmpty(exceptionDescription)
+                ? exceptionDescription + " - " + apiErrorDescription : apiErrorDescription;
+        this.time = time;
+        this.path = path;
+    }
 
 }

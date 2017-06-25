@@ -16,7 +16,7 @@ import com.cuccorese.galaxy.service.GalaxySystemService;
 
 /**
  * Input controller for create galaxy, put planets
- * 
+ *
  * @author Ezequiel Cuccorese
  *
  */
@@ -24,21 +24,21 @@ import com.cuccorese.galaxy.service.GalaxySystemService;
 @RequestMapping(value = "/api/galaxySystem")
 public class GalaxySystemController {
 
-	@Autowired
-	GalaxySystemService galaxySystemService;
+    @Autowired
+    GalaxySystemService galaxySystemService;
 
-	@ResponseBody
-	@RequestMapping(value = "/create", method = RequestMethod.PUT)
-	public Galaxy createGalaxy(@RequestParam(value = "galaxyName") String galaxyName,
-			@RequestParam(value = "sunName", defaultValue = "Sun") String sunName,
-			@RequestBody Coordinate sunCoordinates) {
+    @ResponseBody
+    @RequestMapping(value = "/create", method = RequestMethod.PUT)
+    public Galaxy createGalaxy(@RequestParam(value = "galaxyName") String galaxyName,
+            @RequestParam(value = "sunName", defaultValue = "Sun") String sunName,
+            @RequestBody Coordinate sunCoordinates) {
 
-		return galaxySystemService.createGalaxy(galaxyName, sunName, sunCoordinates);
-	}
+        return galaxySystemService.createGalaxy(galaxyName, sunName, sunCoordinates);
+    }
 
-	@ResponseBody
-	@RequestMapping(value = "/findAll", method = RequestMethod.GET)
-	public List<Galaxy> findAll() {
-		return galaxySystemService.findAll();
-	}
+    @ResponseBody
+    @RequestMapping(value = "/findAll", method = RequestMethod.GET)
+    public List<Galaxy> findAll() {
+        return galaxySystemService.findAll();
+    }
 }

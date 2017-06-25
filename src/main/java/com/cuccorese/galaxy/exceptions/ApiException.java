@@ -4,39 +4,39 @@ import com.cuccorese.galaxy.util.errors.ApiError;
 
 /**
  * Api exception for cath all errors for the front client.
- * 
+ *
  * @author Ezequiel Cuccorese
  *
  */
 public class ApiException extends Exception {
 
-	private static final long serialVersionUID = 1104306672939965560L;
+    private static final long serialVersionUID = 1104306672939965560L;
 
-	private ApiError errorType;
+    private ApiError errorType;
 
-	private String description;
+    private String description;
 
-	public ApiException(ApiError apiError, Throwable cause) {
-		super(buildErrorMessage(apiError), cause);
-		this.errorType = apiError;
-		this.description = apiError.getDescription();
-	}
+    public ApiException(ApiError apiError, Throwable cause) {
+        super(buildErrorMessage(apiError), cause);
+        this.errorType = apiError;
+        this.description = apiError.getDescription();
+    }
 
-	private static String buildErrorMessage(ApiError error) {
-		return new StringBuilder().append(error.getErrorType()).append(" : ").append(error.getDescription()).toString();
-	}
+    private static String buildErrorMessage(ApiError error) {
+        return new StringBuilder().append(error.getErrorType()).append(" : ").append(error.getDescription()).toString();
+    }
 
-	/**
-	 * @return the errorType
-	 */
-	public ApiError getErrorType() {
-		return errorType;
-	}
+    /**
+     * @return the errorType
+     */
+    public ApiError getErrorType() {
+        return errorType;
+    }
 
-	/**
-	 * @return the description
-	 */
-	public String getDescription() {
-		return description;
-	}
+    /**
+     * @return the description
+     */
+    public String getDescription() {
+        return description;
+    }
 }
