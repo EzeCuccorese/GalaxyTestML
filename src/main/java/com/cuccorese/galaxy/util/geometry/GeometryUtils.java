@@ -91,6 +91,5 @@ public class GeometryUtils {
             Coordinate centralPoint) {
         planetCoordinate.setLatitude(radio * Math.sin(Math.toRadians(actualAngle)) + centralPoint.getLatitude());
         planetCoordinate.setLongitude(radio * Math.cos(Math.toRadians(actualAngle)) + centralPoint.getLongitude());
-//        return planetCoordinate;
     }
 }
