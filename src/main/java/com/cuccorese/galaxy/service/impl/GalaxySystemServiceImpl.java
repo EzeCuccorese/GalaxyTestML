@@ -202,7 +202,9 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
     @Override
     public ForecastHistory findForecastHistory(Integer day, Long galaxyId) {
-        return forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxyId, day);
+        Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+
+        return forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
     }
 
 }

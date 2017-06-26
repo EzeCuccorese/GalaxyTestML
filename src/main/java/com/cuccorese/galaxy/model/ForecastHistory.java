@@ -18,7 +18,7 @@ public class ForecastHistory implements Serializable {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "GALAXY_ID")
+    @JoinColumn(name = "id")
     private Galaxy galaxy;
 
     private Integer dayNumber;

@@ -45,7 +45,8 @@ public class GalaxySystemController {
 
     @ResponseBody
     @RequestMapping(value = "/clima", method = RequestMethod.GET)
-    public ForecastHistory weather(@RequestParam(value = "dia") Integer day, @RequestParam(value = "-1") Long galaxyId) {
+    public ForecastHistory weather(@RequestParam(value = "dia") Integer day, @RequestParam(value = "galaxyId",
+            defaultValue = "-1") Long galaxyId) {
         return galaxySystemService.findForecastHistory(day, galaxyId);
     }
 }
