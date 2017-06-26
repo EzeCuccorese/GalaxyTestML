@@ -31,7 +31,6 @@ public class Galaxy implements Serializable {
 
     @Id
     @GeneratedValue
-    @JsonIgnore(true)
     private Long id;
     /**
      * name of galaxy
