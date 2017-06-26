@@ -1,1 +1,0 @@
-curl -H "Content-Type: application/json" -X PUT -d "{\"x\":\"0.0\" ,\"y\":\"0.0\"}" http://localhost:8080/api/galaxySystem/create?galaxyName="Galaxia"
