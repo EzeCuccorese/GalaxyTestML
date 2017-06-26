@@ -5,6 +5,7 @@ import java.util.List;
 import com.cuccorese.galaxy.exceptions.FullGalaxyException;
 import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.model.Coordinate;
+import com.cuccorese.galaxy.model.ForecastHistory;
 import com.cuccorese.galaxy.model.Galaxy;
 
 /**
@@ -16,12 +17,12 @@ import com.cuccorese.galaxy.model.Galaxy;
 public interface GalaxySystemService {
 
     /**
-     * create a new galaxy with its sun and the coordinates of the sun in the
-     * Cartesian plane.
+     * create a new galaxy with its sun and the coordinates of the sun in the Cartesian plane.
      *
-     * @param nameGalaxia Name of galaxy.
-     * @param NameSun Name of sun.
+     * @param nameGalaxia    Name of galaxy.
+     * @param NameSun        Name of sun.
      * @param coordinatesSun coordinates of sun.
+     *
      * @return the new galaxy created.
      */
     Galaxy createGalaxy(String nameGalaxia, String NameSun, Coordinate coordinatesSun);
@@ -29,15 +30,15 @@ public interface GalaxySystemService {
     /**
      * Add a planet to galaxy.
      *
-     * @param galaxyId id to look for the galaxy
-     * @param namePlanet name of planet.
-     * @param distanceToSun the distance of planet to the sun.
+     * @param galaxyId        id to look for the galaxy
+     * @param namePlanet      name of planet.
+     * @param distanceToSun   the distance of planet to the sun.
      * @param angularVelocity the angular velocity of planet per day.
-     * @param rotation Direction of rotation of the planet. True: Schedule,
-     * False: Counterclockwise.
+     * @param rotation        Direction of rotation of the planet. True: Schedule, False: Counterclockwise.
+     *
      * @return the galaxy with the planet added
-     * @throws FullGalaxyException if the galaxy is full (3 planet) throws the
-     * exception
+     *
+     * @throws FullGalaxyException if the galaxy is full (3 planet) throws the exception
      */
     Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
             Boolean rotation) throws FullGalaxyException;
@@ -46,12 +47,16 @@ public interface GalaxySystemService {
      * Go ahead one day in the galaxy. Update the weather of galaxy.
      *
      * @param galaxyId id to look for the galaxy
+     *
      * @return the galaxy with the new weather conditions.
-     * @throws MissingPlanetsException If the planets is minor to 3, throws the
-     * exceptions. The galaxy need 3 planets to calculate its weather conditions
+     *
+     * @throws MissingPlanetsException If the planets is minor to 3, throws the exceptions. The galaxy need 3 planets to
+     *                                 calculate its weather conditions
      */
     Galaxy avanceOneDay(Long galaxyId) throws MissingPlanetsException;
 
     List<Galaxy> findAll();
+
+    public ForecastHistory findForecastHistory(Integer day, Long galaxyId);
 
 }

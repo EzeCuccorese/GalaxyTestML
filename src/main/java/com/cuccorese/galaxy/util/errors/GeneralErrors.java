@@ -1,9 +1,8 @@
 package com.cuccorese.galaxy.util.errors;
 
 /**
- * This enum describe the errors for applications exceptions. The nomenclature
- * is the first letter of each word and a number that continue with the
- * numbering.
+ * This enum describe the errors for applications exceptions. The nomenclature is the first letter of each word and a
+ * number that continue with the numbering.
  *
  * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *

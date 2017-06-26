@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cuccorese.galaxy.model.Coordinate;
+import com.cuccorese.galaxy.model.ForecastHistory;
 import com.cuccorese.galaxy.model.Galaxy;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 
@@ -40,5 +41,11 @@ public class GalaxySystemController {
     @RequestMapping(value = "/findAll", method = RequestMethod.GET)
     public List<Galaxy> findAll() {
         return galaxySystemService.findAll();
+    }
+
+    @ResponseBody
+    @RequestMapping(value = "/clima", method = RequestMethod.GET)
+    public ForecastHistory weather(@RequestParam(value = "dia") Integer day, @RequestParam(value = "-1") Long galaxyId) {
+        return galaxySystemService.findForecastHistory(day, galaxyId);
     }
 }

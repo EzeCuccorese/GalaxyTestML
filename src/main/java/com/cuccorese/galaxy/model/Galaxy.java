@@ -50,7 +50,7 @@ public class Galaxy implements Serializable {
     @OrderColumn
     private List<Planet> planets;
 
-    @OneToMany(fetch = FetchType.EAGER, cascade = {CascadeType.ALL})
+    @OneToMany(mappedBy = "galaxy", fetch = FetchType.EAGER, cascade = {CascadeType.ALL})
     @ListIndexBase
     @OrderColumn
     private List<ForecastHistory> forecastHistory = new ArrayList<>();

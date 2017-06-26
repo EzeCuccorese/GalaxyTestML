@@ -31,13 +31,10 @@ public class GeometryUtils {
         double distanceAB = distanceBetweenTwoPoints(pA, pB);
         double distanceBC = distanceBetweenTwoPoints(pB, pC);
         double maxDistance = Math.max(distanceAC, Math.max(distanceAB, distanceBC));
-        if (maxDistance == distanceAC) {
-            return distanceAC == (distanceAB + distanceBC);
-        } else if (maxDistance == distanceAB) {
-            return distanceAB == (distanceAC + distanceBC);
-        }
 
-        return distanceBC == (distanceAC + distanceAB);
+        return maxDistance == (distanceAC + distanceAB) ||
+                maxDistance == (distanceAB + distanceBC) ||
+                maxDistance == (distanceAC + distanceBC);
     }
 
     public static double calculatePerimeter(Coordinate p1, Coordinate p2, Coordinate p3) {

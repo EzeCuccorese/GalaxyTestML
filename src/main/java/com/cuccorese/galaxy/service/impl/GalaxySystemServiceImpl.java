@@ -8,6 +8,7 @@ import com.cuccorese.galaxy.model.Planet;
 import com.cuccorese.galaxy.model.Star;
 import com.cuccorese.galaxy.model.Weather;
 import com.cuccorese.galaxy.model.ForecastHistory;
+import com.cuccorese.galaxy.repository.ForecastHistoryRepository;
 import com.cuccorese.galaxy.repository.GalaxySystemRepository;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import com.cuccorese.galaxy.util.geometry.GeometryUtils;
@@ -26,6 +27,9 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
     @Autowired
     GalaxySystemRepository galaxySystemRepository;
+
+    @Autowired
+    ForecastHistoryRepository forecastRepository;
 
     /*
      * (non-Javadoc)
@@ -84,11 +88,15 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
             throw new MissingPlanetsException();
         }
 
-        for (Planet planet : galaxy.getPlanets()) {
-            incrementADayInPlanet(planet);
-            GeometryUtils.moveTheCirclePoint(planet.getCoordinate(), planet.getDistanceToSun(), planet.
-                    getAnglePosition(), galaxy.getSun().getCoordinate());
-        }
+        galaxy.getPlanets().stream().
+                map((planet) -> {
+                    incrementADayInPlanet(planet);
+                    return planet;
+                }).
+                forEachOrdered((planet) -> {
+                    GeometryUtils.moveTheCirclePoint(planet.getCoordinate(), planet.getDistanceToSun(), planet.
+                            getAnglePosition(), galaxy.getSun().getCoordinate());
+                });
 
         this.setWeather(galaxy);
 
@@ -129,9 +137,9 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         final Coordinate coordinateSun = galaxy.getSun().getCoordinate();
 
         Double perimeter = 0.0;
-        //TODO: verificar que funcione cada cuenta matematica. 
-        if (GeometryUtils.threeCollinearPoints(coordinate1, coordinate2, coordinate3) && GeometryUtils.threeCollinearPoints(coordinate1,
-                coordinate2, coordinateSun)) {
+        if (GeometryUtils.threeCollinearPoints(coordinate1, coordinate2, coordinate3) && GeometryUtils.
+                threeCollinearPoints(coordinate1,
+                        coordinate2, coordinateSun)) {
             //Cuando los tres planetas estan alineados entre si y a su vez alineados con respecto al sol, 
             //el sistema solar experimenta un periodo de sequia.
             galaxy.setActualWeather(Weather.DROUGHT);
@@ -152,14 +160,13 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
             galaxy.setPeriodsOfRain(galaxy.getPeriodsOfRain() + 1);
 
-            if (isMajorPerimetre(galaxy, perimeter) || galaxy.getPeriodsOfRain() == 0) {
+            if (isMajorPerimetre(galaxy, perimeter)) {
                 galaxy.setActualWeather(Weather.HEAVY_RAINS);
             } else {
                 galaxy.setActualWeather(Weather.RAINS);
             }
         }
         ForecastHistory forecastHistory = new ForecastHistory();
-
         forecastHistory.setDayNumber(galaxy.getActualDay());
         forecastHistory.setPerimetre(perimeter);
         forecastHistory.setWeather(galaxy.getActualWeather());
@@ -178,13 +185,24 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         Boolean isMayor = Boolean.FALSE;
 
         for (ForecastHistory forecast : galaxy.getForecastHistory()) {
-            if (forecast.getPerimetre() != 0 && perimeter >= forecast.getPerimetre()) {
-                
-                forecast.setWeather(perimeter.equals(forecast.getPerimetre()) ? forecast.getWeather() : Weather.RAINS);
-                isMayor = Boolean.TRUE;
+            if (forecast.getPerimetre() != 0) {
+                if (perimeter >= forecast.getPerimetre()) {
+                    forecast.setWeather(perimeter.equals(forecast.getPerimetre()) ? forecast.getWeather() :
+                            Weather.RAINS);
+                    isMayor = Boolean.TRUE;
+                }
+                if (perimeter < forecast.getPerimetre()) {
+                    isMayor = Boolean.FALSE;
+                    break;
+                }
             }
         }
         return isMayor;
+    }
+
+    @Override
+    public ForecastHistory findForecastHistory(Integer day, Long galaxyId) {
+        return forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxyId, day);
     }
 
 }

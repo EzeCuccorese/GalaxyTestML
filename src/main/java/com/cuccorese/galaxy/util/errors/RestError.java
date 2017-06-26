@@ -15,8 +15,7 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 /**
- * Any {@link ApiException} is translated to this class in order to be
- * serialized and reported to the client
+ * Any {@link ApiException} is translated to this class in order to be serialized and reported to the client
  *
  * @author Ezequiel
  *
@@ -51,8 +50,8 @@ public class RestError {
             Date time, String path) {
         this.status = status;
         this.errorType = errorType;
-        this.description = StringUtils.isNotEmpty(exceptionDescription)
-                ? exceptionDescription + " - " + apiErrorDescription : apiErrorDescription;
+        this.description = StringUtils.isNotEmpty(exceptionDescription) ?
+                 exceptionDescription + " - " + apiErrorDescription : apiErrorDescription;
         this.time = time;
         this.path = path;
     }
