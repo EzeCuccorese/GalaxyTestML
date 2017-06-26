@@ -3,6 +3,7 @@ package com.cuccorese.galaxy.service.impl;
 import com.cuccorese.galaxy.exceptions.ApiException;
 import com.cuccorese.galaxy.exceptions.DayMissingException;
 import com.cuccorese.galaxy.exceptions.FullGalaxyException;
+import com.cuccorese.galaxy.exceptions.GalaxyMissingException;
 import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.model.Coordinate;
 import com.cuccorese.galaxy.model.Galaxy;
@@ -205,6 +206,9 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     @Override
     public ForecastHistory findForecastHistory(Integer day, Long galaxyId) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+        if (galaxy == null) {
+            throw new GalaxyMissingException();
+        }
         ForecastHistory forecastHistory =
                 forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
         if (forecastHistory == null) {

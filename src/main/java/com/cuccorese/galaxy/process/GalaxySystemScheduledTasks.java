@@ -7,7 +7,6 @@ package com.cuccorese.galaxy.process;
 
 import com.cuccorese.galaxy.config.Messages;
 import com.cuccorese.galaxy.exceptions.ApiException;
-import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
