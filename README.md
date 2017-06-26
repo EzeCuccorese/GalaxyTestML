@@ -24,6 +24,8 @@ Postgresql: https://www.postgresql.org/
 
 Cuando levanta la app se crean datos de ejemplos según la documentación. **IMPORTANTE: En caso de no querer "dropear" la base de datos, comentar el metodo  public CommandLineRunner demo(GalaxySystemService service, Messages messages) en la clase: SolarSystemApplication.**
 
+Hay un proceso que está configurado para correr todos los días a las 2 am. Se puede cambiar desde **application.properties**
+
 #Request#
 
 ##En ninguno de los casos es obligatorio el uso del el ID de la galaxia. En caso de no tenerlo, lo toma por default.
