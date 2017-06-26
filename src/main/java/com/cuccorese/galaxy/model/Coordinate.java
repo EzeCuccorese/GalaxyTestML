@@ -20,15 +20,16 @@ public class Coordinate implements Serializable {
     @Id
     @GeneratedValue
     private Long id;
-
-    private Double latitude;
+    //x
     private Double longitude;
+    //y
+    private Double latitude;
 
     public Coordinate() {
     }
 
-    public Coordinate(Double latitude, Double longitude) {
-        this.latitude = latitude;
+    public Coordinate(Double longitude, Double latitude) {
         this.longitude = longitude;
+        this.latitude = latitude;
     }
 }

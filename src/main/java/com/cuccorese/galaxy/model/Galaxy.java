@@ -6,11 +6,17 @@ import java.util.List;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
+import javax.persistence.OrderColumn;
 import lombok.Data;
+import org.hibernate.FetchMode;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.IndexColumn;
+import org.hibernate.annotations.ListIndexBase;
 
 /**
  * This model described a Galaxy system.
@@ -39,16 +45,20 @@ public class Galaxy implements Serializable {
     /**
      * List of planets that has galaxy.
      */
-    @OneToMany(cascade = {CascadeType.ALL})
+    @OneToMany(fetch = FetchType.EAGER, cascade = {CascadeType.ALL})
+    @ListIndexBase
+    @OrderColumn
     private List<Planet> planets;
+
+    @OneToMany(fetch = FetchType.EAGER, cascade = {CascadeType.ALL})
+    @ListIndexBase
+    @OrderColumn
+    private List<ForecastHistory> forecastHistory = new ArrayList<>();
 
     /**
      * The actual weather for the galaxy.
      */
     private Weather actualWeather;
-
-    @OneToMany(cascade = {CascadeType.ALL})
-    private List<ForecastHistory> forecastHistory = new ArrayList<>();
 
     private Integer actualDay = 0;
     private Integer periodsOfDrought = 0;

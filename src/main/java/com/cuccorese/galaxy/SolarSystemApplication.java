@@ -2,9 +2,8 @@ package com.cuccorese.galaxy;
 
 import com.cuccorese.galaxy.model.Coordinate;
 import com.cuccorese.galaxy.model.Galaxy;
-import com.cuccorese.galaxy.model.Planet;
-import com.cuccorese.galaxy.service.impl.GalaxySystemServiceImpl;
-import javafx.application.Application;
+import com.cuccorese.galaxy.service.GalaxySystemService;
+import javax.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -26,20 +25,26 @@ public class SolarSystemApplication {
     }
 
     @Bean
-    public CommandLineRunner demo(GalaxySystemServiceImpl service) {
+    @Transactional
+    public CommandLineRunner demo(GalaxySystemService service) {
         return (args) -> {
-            Galaxy galaxy = service.createGalaxy("Galaxia Mercadera", "SunStart", new Coordinate(0.0, 0.0));
+            service.createGalaxy("Galaxia Mercadera", "SunStart", new Coordinate(0.0, 0.0));
             //El planeta Ferengi se desplaza con una velocidad angular de 1 grados/dia en sentido
             //horario. Su distancia con respecto al sol es de 500Km.
-            galaxy = service.addPlanetToGalaxy(-1L, "Ferengi", 500.0, 1.0, Boolean.TRUE);
+            service.addPlanetToGalaxy(-1L, "Ferengi", 500.0, 1.0, Boolean.TRUE);
 
             //El planeta Betasoide se desplaza con una velocidad angular de 3 grados / día en sentido horario. 
             //Su distancia con respecto al sol es de 2000Km.
-            galaxy = service.addPlanetToGalaxy(-1L, "Betasoide", 2000.0, 4.0, Boolean.TRUE);
+            service.addPlanetToGalaxy(-1L, "Betasoide", 2000.0, 4.0, Boolean.TRUE);
 
             //El planeta Vulcano se desplaza con una velocidad angular de 5 grados / día 
             //en sentido anti­horario, su distancia con respecto al sol es de 1000Km.
-            galaxy = service.addPlanetToGalaxy(-1L, "Vulcano", 1000.0, 5.0, Boolean.FALSE);
+            service.addPlanetToGalaxy(-1L, "Vulcano", 1000.0, 5.0, Boolean.FALSE);
+            Galaxy galaxy = null;
+            for (int i = 0; i < (365 * 10); i++) {
+                galaxy = service.avanceOneDay(-1L);
+            }
+            LOGGER.info(galaxy.toString());
         };
     }
 }

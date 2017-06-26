@@ -14,6 +14,7 @@ import com.cuccorese.galaxy.util.geometry.GeometryUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -38,8 +39,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     public Galaxy createGalaxy(String nameGalaxy, String nameSun, Coordinate coordinatesSun) {
         Star sun = new Star(nameSun, coordinatesSun);
         Galaxy galaxy = new Galaxy(nameGalaxy, sun, new ArrayList<>());
-        galaxySystemRepository.save(galaxy);
-        return galaxy;
+        return galaxySystemRepository.save(galaxy);
     }
 
     /*
@@ -51,11 +51,12 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     @Override
     public Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
             Boolean rotation) throws FullGalaxyException {
-        Galaxy galaxy = galaxySystemRepository.findOne(galaxyId);
+        Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
         if (galaxy.getPlanets().size() == 3) {
             throw new FullGalaxyException();
         }
         Double coordX = distanceToSun * Math.cos(0) + galaxy.getSun().getCoordinate().getLongitude();
+
         Double coordY = distanceToSun * Math.sin(0) + galaxy.getSun().getCoordinate().getLatitude();
 
         Coordinate coordinates = new Coordinate(coordX, coordY);
@@ -66,8 +67,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         if (galaxy.getPlanets().size() == 3) {
             this.setWeather(galaxy);
         }
-
-        return galaxy;
+        return galaxySystemRepository.save(galaxy);
     }
 
     /*
@@ -78,7 +78,9 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      */
     @Override
     public Galaxy avanceOneDay(Long galaxyId) throws MissingPlanetsException {
-        Galaxy galaxy = galaxyId == -1 ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+        Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+
+        galaxy.setActualDay(galaxy.getActualDay() + 1);
 
         if (galaxy.getPlanets().size() != 3) {
             throw new MissingPlanetsException();
@@ -96,7 +98,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
         this.setWeather(galaxy);
 
-        return galaxy;
+        return galaxySystemRepository.save(galaxy);
     }
 
     @Override
@@ -156,7 +158,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
             galaxy.setPeriodsOfRain(galaxy.getPeriodsOfRain() + 1);
 
-            if (isMajorPerimetre(galaxy, perimeter)) {
+            if (isMajorPerimetre(galaxy, perimeter) || galaxy.getPeriodsOfRain() == 0) {
                 galaxy.setActualWeather(Weather.HEAVY_RAINS);
             } else {
                 galaxy.setActualWeather(Weather.RAINS);
@@ -169,8 +171,6 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         forecastHistory.setWeather(galaxy.getActualWeather());
         galaxy.getForecastHistory().add(forecastHistory);
 
-        galaxySystemRepository.save(galaxy);
-
     }
 
     /**
@@ -181,14 +181,15 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      * @return true/false
      */
     private Boolean isMajorPerimetre(Galaxy galaxy, Double perimeter) {
-
+        Boolean isMayor = Boolean.FALSE;
+      
         for (ForecastHistory forecast : galaxy.getForecastHistory()) {
-            if (forecast.getPerimetre() != 0 && perimeter > forecast.getPerimetre()) {
-                forecast.setWeather(Weather.RAINS);
-                return Boolean.TRUE;
+            if (forecast.getPerimetre() != 0 && perimeter >= forecast.getPerimetre()) {
+                forecast.setWeather(perimeter.equals(forecast.getPerimetre()) ? forecast.getWeather() : Weather.RAINS);
+                isMayor = Boolean.TRUE;
             }
         }
-        return Boolean.FALSE;
+        return isMayor;
     }
 
 }

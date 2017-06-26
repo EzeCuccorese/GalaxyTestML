@@ -42,7 +42,10 @@ public class GeometryUtils {
      * @return the slope.
      */
     public static double slopeBetweenPoints(Coordinate p1, Coordinate p2) {
-        return (p1.getLongitude() - p2.getLatitude()) / (p1.getLatitude() - p2.getLatitude());
+        double y1minusy2 = p1.getLatitude() - p2.getLatitude();
+        double x1minusx2 = p1.getLongitude() - p2.getLongitude();
+        double slope = x1minusx2 != 0 ? y1minusy2 / x1minusx2 : 0;
+        return slope;
     }
 
     public static double calculatePerimeter(Coordinate p1, Coordinate p2, Coordinate p3) {
