@@ -6,8 +6,6 @@
 package com.cuccorese.galaxy.util.geometry;
 
 import com.cuccorese.galaxy.model.Coordinate;
-import com.cuccorese.galaxy.model.Galaxy;
-import com.cuccorese.galaxy.model.Planet;
 
 /**
  *
@@ -28,24 +26,18 @@ public class GeometryUtils {
                 getLongitude(), 2));
     }
 
-    public static Boolean collinear(Coordinate p, Coordinate p0, Coordinate p1) {
-        return slopeBetweenPoints(p, p0) == slopeBetweenPoints(p, p1) &&
-                slopeBetweenPoints(p, p0) == slopeBetweenPoints(p0, p1);
-    }
+    public static Boolean threeCollinearPoints(Coordinate pA, Coordinate pB, Coordinate pC) {
+        double distanceAC = distanceBetweenTwoPoints(pA, pC);
+        double distanceAB = distanceBetweenTwoPoints(pA, pB);
+        double distanceBC = distanceBetweenTwoPoints(pB, pC);
+        double maxDistance = Math.max(distanceAC, Math.max(distanceAB, distanceBC));
+        if (maxDistance == distanceAC) {
+            return distanceAC == (distanceAB + distanceBC);
+        } else if (maxDistance == distanceAB) {
+            return distanceAB == (distanceAC + distanceBC);
+        }
 
-    /**
-     * Calculate the slope between two points.
-     *
-     * @param p1 the other point.
-     * @param p2 the other point.
-     *
-     * @return the slope.
-     */
-    public static double slopeBetweenPoints(Coordinate p1, Coordinate p2) {
-        double y1minusy2 = p1.getLatitude() - p2.getLatitude();
-        double x1minusx2 = p1.getLongitude() - p2.getLongitude();
-        double slope = x1minusx2 != 0 ? y1minusy2 / x1minusx2 : 0;
-        return slope;
+        return distanceBC == (distanceAC + distanceAB);
     }
 
     public static double calculatePerimeter(Coordinate p1, Coordinate p2, Coordinate p3) {
@@ -98,8 +90,10 @@ public class GeometryUtils {
                 orientationCASun >= 0);
     }
 
-    public static Coordinate moveTheCirclePoint(Double radio, Double actualAngle, Coordinate centralPoint) {
-        return new Coordinate(radio * Math.cos(Math.toRadians(actualAngle)) + centralPoint.getLongitude(),
-                radio * Math.sin(Math.toRadians(actualAngle)) + centralPoint.getLatitude());
+    public static void moveTheCirclePoint(Coordinate planetCoordinate, Double radio, Double actualAngle,
+            Coordinate centralPoint) {
+        planetCoordinate.setLatitude(radio * Math.sin(Math.toRadians(actualAngle)) + centralPoint.getLatitude());
+        planetCoordinate.setLongitude(radio * Math.cos(Math.toRadians(actualAngle)) + centralPoint.getLongitude());
+//        return planetCoordinate;
     }
 }

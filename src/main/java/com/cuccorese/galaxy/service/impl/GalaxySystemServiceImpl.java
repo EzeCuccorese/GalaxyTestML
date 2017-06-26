@@ -12,9 +12,7 @@ import com.cuccorese.galaxy.repository.GalaxySystemRepository;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import com.cuccorese.galaxy.util.geometry.GeometryUtils;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
-import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -86,15 +84,11 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
             throw new MissingPlanetsException();
         }
 
-        galaxy.getPlanets().stream().map((planet) -> {
+        for (Planet planet : galaxy.getPlanets()) {
             incrementADayInPlanet(planet);
-            return planet;
-        }).forEachOrdered((planet) -> {
-
-            planet.setCoordinate(GeometryUtils.moveTheCirclePoint(planet.getDistanceToSun(), planet.getAnglePosition(),
-                    galaxy.getSun().getCoordinate()));
-
-        });
+            GeometryUtils.moveTheCirclePoint(planet.getCoordinate(), planet.getDistanceToSun(), planet.
+                    getAnglePosition(), galaxy.getSun().getCoordinate());
+        }
 
         this.setWeather(galaxy);
 
@@ -136,14 +130,14 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
         Double perimeter = 0.0;
         //TODO: verificar que funcione cada cuenta matematica. 
-        if (GeometryUtils.collinear(coordinate1, coordinate2, coordinate3) && GeometryUtils.collinear(coordinate1,
+        if (GeometryUtils.threeCollinearPoints(coordinate1, coordinate2, coordinate3) && GeometryUtils.threeCollinearPoints(coordinate1,
                 coordinate2, coordinateSun)) {
             //Cuando los tres planetas estan alineados entre si y a su vez alineados con respecto al sol, 
             //el sistema solar experimenta un periodo de sequia.
             galaxy.setActualWeather(Weather.DROUGHT);
             galaxy.setPeriodsOfDrought((galaxy.getPeriodsOfDrought() + 1));
 
-        } else if (GeometryUtils.collinear(coordinate1, coordinate2, coordinate3)) {
+        } else if (GeometryUtils.threeCollinearPoints(coordinate1, coordinate2, coordinate3)) {
             //Las condiciones optimas de presion y temperatura se dan cuando los tres planetas estan
             //alineados entre si pero no estan alineados con el sol.
             galaxy.setPeriodsOfOptimalConditions(galaxy.getPeriodsOfOptimalConditions() + 1);
@@ -182,9 +176,10 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      */
     private Boolean isMajorPerimetre(Galaxy galaxy, Double perimeter) {
         Boolean isMayor = Boolean.FALSE;
-      
+
         for (ForecastHistory forecast : galaxy.getForecastHistory()) {
             if (forecast.getPerimetre() != 0 && perimeter >= forecast.getPerimetre()) {
+                
                 forecast.setWeather(perimeter.equals(forecast.getPerimetre()) ? forecast.getWeather() : Weather.RAINS);
                 isMayor = Boolean.TRUE;
             }
