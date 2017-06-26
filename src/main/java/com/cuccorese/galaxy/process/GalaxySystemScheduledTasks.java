@@ -33,7 +33,7 @@ public class GalaxySystemScheduledTasks {
      * Update the weather of all galaxys in the system for a ten years.
      *
      */
-    @Scheduled(cron = "0 0 2,5 * * *")
+    @Scheduled(cron = "${instructionSchedularTime}")
     public void calculateTenYearsOfWeather() {
         LOGGER.info(messages.get("proceso.iniciando"));
 
