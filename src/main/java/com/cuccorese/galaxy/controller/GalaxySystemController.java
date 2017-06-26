@@ -45,6 +45,17 @@ public class GalaxySystemController {
     }
 
     @ResponseBody
+    @RequestMapping(value = "/addPlanet", method = RequestMethod.PUT)
+    public Galaxy addPlanetToGalaxy(@RequestParam(value = "name") String name, @RequestParam(value = "galaxyId",
+            defaultValue = "-1") Long galaxyId, @RequestParam(value = "distanceToSun") Double distanceToSun,
+            @RequestParam(value = "angularVelocity") Double angularVelocity,
+            @RequestParam(value = "rotationOrientation") Boolean rotationOrientation) throws ApiException {
+
+        return galaxySystemService.
+                addPlanetToGalaxy(galaxyId, name, distanceToSun, angularVelocity, rotationOrientation);
+    }
+
+    @ResponseBody
     @RequestMapping(value = "/clima", method = RequestMethod.GET)
     public ForecastHistory weather(@RequestParam(value = "dia") Integer day, @RequestParam(value = "galaxyId",
             defaultValue = "-1") Long galaxyId) throws ApiException {

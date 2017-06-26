@@ -14,10 +14,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+/**
+ * Principal class. Start the app in the spring container.
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
+ */
+@EnableScheduling
 @SpringBootApplication
 @EntityScan(basePackages = {"com.cuccorese.galaxy.model"})
 @EnableJpaRepositories(basePackages = {"com.cuccorese.galaxy.repository"})
-@EnableScheduling
 public class SolarSystemApplication {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SolarSystemApplication.class);
