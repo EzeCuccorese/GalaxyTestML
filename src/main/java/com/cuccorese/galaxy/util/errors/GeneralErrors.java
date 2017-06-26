@@ -12,11 +12,10 @@ public enum GeneralErrors implements ApiError {
     // Described a general errors
     ERROR_INESPERADO(ErrorType.GENERAL_ERROR, "Ocurrio un error inesperado"),
     ARGUMENTOS_INVALIDOS(ErrorType.GENERAL_ERROR, "Los argumentos del metodo no son validos."),
-   
     // Described a business errors
     MISSING_GALAXY(ErrorType.BUSINESS_ERROR, "Galaxia inexistente."),
-    FULL_GALAXY(ErrorType.BUSINESS_ERROR, "En la galaxy suno entran 3 planets y esta llena."),
-    MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "En la galaxy suno entran 3 planets y esta llena."),
+    FULL_GALAXY(ErrorType.BUSINESS_ERROR, "En la galaxia entran como máximo 3 planetas y esta llena."),
+    MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "Faltan planetas en la galaxía para calcular el clima."),
     MISSING_DAY(ErrorType.BUSINESS_ERROR, "No se encuentra registrado el día.");
 
     private final ErrorType tipoError;

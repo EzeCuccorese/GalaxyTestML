@@ -57,6 +57,9 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     public Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
             Boolean rotation) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+        if (galaxy == null) {
+            throw new GalaxyMissingException();
+        }
         if (galaxy.getPlanets().size() == 3) {
             throw new FullGalaxyException();
         }
@@ -84,7 +87,9 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     @Override
     public Galaxy avanceOneDay(Long galaxyId) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
-
+        if (galaxy == null) {
+            throw new GalaxyMissingException();
+        }
         galaxy.setActualDay(galaxy.getActualDay() + 1);
 
         if (galaxy.getPlanets().size() != 3) {
