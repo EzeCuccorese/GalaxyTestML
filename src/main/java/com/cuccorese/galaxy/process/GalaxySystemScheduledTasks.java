@@ -6,6 +6,7 @@
 package com.cuccorese.galaxy.process;
 
 import com.cuccorese.galaxy.config.Messages;
+import com.cuccorese.galaxy.exceptions.ApiException;
 import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import org.slf4j.Logger;
@@ -43,7 +44,7 @@ public class GalaxySystemScheduledTasks {
                     for (int i = 0; i < (365 * 10 + 2); i++) {
                         try {
                             service.avanceOneDay(galaxy.getId());
-                        } catch (MissingPlanetsException ex) {
+                        } catch (ApiException ex) {
                             LOGGER.error(messages.get("proceso.faltanplanetas"), ex);
                         }
                     }

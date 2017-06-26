@@ -20,10 +20,10 @@ import lombok.ToString;
  * @author Ezequiel
  *
  */
-@JsonInclude(value = Include.NON_NULL)
 @Data
 @ToString
 @EqualsAndHashCode(of = {"mail", "password"})
+@JsonInclude(value = Include.NON_NULL)
 public class RestError {
 
     /**

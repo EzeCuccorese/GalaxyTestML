@@ -1,5 +1,7 @@
 package com.cuccorese.galaxy.service.impl;
 
+import com.cuccorese.galaxy.exceptions.ApiException;
+import com.cuccorese.galaxy.exceptions.DayMissingException;
 import com.cuccorese.galaxy.exceptions.FullGalaxyException;
 import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.model.Coordinate;
@@ -52,7 +54,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      */
     @Override
     public Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
-            Boolean rotation) throws FullGalaxyException {
+            Boolean rotation) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
         if (galaxy.getPlanets().size() == 3) {
             throw new FullGalaxyException();
@@ -79,7 +81,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      * models.Galaxia)
      */
     @Override
-    public Galaxy avanceOneDay(Long galaxyId) throws MissingPlanetsException {
+    public Galaxy avanceOneDay(Long galaxyId) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
 
         galaxy.setActualDay(galaxy.getActualDay() + 1);
@@ -170,7 +172,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         forecastHistory.setDayNumber(galaxy.getActualDay());
         forecastHistory.setPerimetre(perimeter);
         forecastHistory.setWeather(galaxy.getActualWeather());
-        galaxy.getForecastHistory().add(forecastHistory);
+        galaxy.addForescastHistoryToGalaxy(forecastHistory);
 
     }
 
@@ -201,10 +203,14 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     }
 
     @Override
-    public ForecastHistory findForecastHistory(Integer day, Long galaxyId) {
+    public ForecastHistory findForecastHistory(Integer day, Long galaxyId) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
-
-        return forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
+        ForecastHistory forecastHistory =
+                forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
+        if (forecastHistory == null) {
+            throw new DayMissingException();
+        }
+        return forecastHistory;
     }
 
 }

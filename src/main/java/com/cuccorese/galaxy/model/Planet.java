@@ -1,5 +1,6 @@
 package com.cuccorese.galaxy.model;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import javax.persistence.Entity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -13,6 +14,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @EqualsAndHashCode(callSuper = false)
+@JsonInclude(value = JsonInclude.Include.NON_NULL)
 public class Planet extends Star {
 
     /**

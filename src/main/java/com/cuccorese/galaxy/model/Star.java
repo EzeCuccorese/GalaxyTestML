@@ -1,5 +1,7 @@
 package com.cuccorese.galaxy.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.io.Serializable;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
@@ -17,10 +19,12 @@ import lombok.Data;
  */
 @Entity
 @Data
+@JsonInclude(value = JsonInclude.Include.NON_NULL)
 public class Star implements Serializable {
 
     @Id
     @GeneratedValue
+    @JsonIgnore(true)
     private Long id;
     /**
      * Name of {@link Star}.

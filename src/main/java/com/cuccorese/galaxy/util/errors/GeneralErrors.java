@@ -14,7 +14,8 @@ public enum GeneralErrors implements ApiError {
     ARGUMENTOS_INVALIDOS(ErrorType.GENERAL_ERROR, "Los argumentos del metodo no son validos."),
     // Described a business errors
     FULL_GALAXY(ErrorType.BUSINESS_ERROR, "En la galaxy suno entran 3 planets y esta llena."),
-    MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "En la galaxy suno entran 3 planets y esta llena.");
+    MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "En la galaxy suno entran 3 planets y esta llena."),
+    MISSING_DAY(ErrorType.BUSINESS_ERROR, "No se encuentra registrado el día.");
 
     private final ErrorType tipoError;
 

@@ -1,6 +1,11 @@
 package com.cuccorese.galaxy.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -11,19 +16,25 @@ import lombok.Data;
 
 @Entity
 @Data
+@JsonInclude(value = JsonInclude.Include.NON_NULL)
 public class ForecastHistory implements Serializable {
 
     @Id
     @GeneratedValue
+    @JsonIgnore(true)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "galaxy_id")
+    @JsonBackReference
     private Galaxy galaxy;
 
+    @JsonProperty("dia")
     private Integer dayNumber;
-
+    
+    @JsonIgnore(true)
     private Double perimetre = 0.0;
 
+    @JsonProperty("clima")
     private Weather weather;
 }

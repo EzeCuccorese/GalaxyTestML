@@ -1,5 +1,6 @@
 package com.cuccorese.galaxy.service;
 
+import com.cuccorese.galaxy.exceptions.ApiException;
 import java.util.List;
 
 import com.cuccorese.galaxy.exceptions.FullGalaxyException;
@@ -38,10 +39,10 @@ public interface GalaxySystemService {
      *
      * @return the galaxy with the planet added
      *
-     * @throws FullGalaxyException if the galaxy is full (3 planet) throws the exception
+     * @throws ApiException if the galaxy is full (3 planet) throws the exception
      */
     Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
-            Boolean rotation) throws FullGalaxyException;
+            Boolean rotation) throws ApiException;
 
     /**
      * Go ahead one day in the galaxy. Update the weather of galaxy.
@@ -50,13 +51,13 @@ public interface GalaxySystemService {
      *
      * @return the galaxy with the new weather conditions.
      *
-     * @throws MissingPlanetsException If the planets is minor to 3, throws the exceptions. The galaxy need 3 planets to
-     *                                 calculate its weather conditions
+     * @throws ApiException If the planets is minor to 3, throws the exceptions. The galaxy need 3 planets to calculate
+     *                      its weather conditions
      */
-    Galaxy avanceOneDay(Long galaxyId) throws MissingPlanetsException;
+    Galaxy avanceOneDay(Long galaxyId) throws ApiException;
 
     List<Galaxy> findAll();
 
-    public ForecastHistory findForecastHistory(Integer day, Long galaxyId);
+    public ForecastHistory findForecastHistory(Integer day, Long galaxyId) throws ApiException;
 
 }

@@ -1,5 +1,6 @@
 package com.cuccorese.galaxy.model;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.io.Serializable;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -15,6 +16,7 @@ import lombok.Data;
  */
 @Entity
 @Data
+@JsonInclude(value = JsonInclude.Include.NON_NULL)
 public class Coordinate implements Serializable {
 
     @Id

@@ -1,5 +1,6 @@
 package com.cuccorese.galaxy.controller;
 
+import com.cuccorese.galaxy.exceptions.ApiException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +17,7 @@ import com.cuccorese.galaxy.model.Galaxy;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 
 /**
- * Input controller for create galaxy, put planets
+ * Input controller for create galaxy, put planets and view weather
  *
  * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
@@ -46,7 +47,7 @@ public class GalaxySystemController {
     @ResponseBody
     @RequestMapping(value = "/clima", method = RequestMethod.GET)
     public ForecastHistory weather(@RequestParam(value = "dia") Integer day, @RequestParam(value = "galaxyId",
-            defaultValue = "-1") Long galaxyId) {
+            defaultValue = "-1") Long galaxyId) throws ApiException {
         return galaxySystemService.findForecastHistory(day, galaxyId);
     }
 }

@@ -1,5 +1,8 @@
 package com.cuccorese.galaxy.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,9 +16,6 @@ import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.OrderColumn;
 import lombok.Data;
-import org.hibernate.FetchMode;
-import org.hibernate.annotations.Fetch;
-import org.hibernate.annotations.IndexColumn;
 import org.hibernate.annotations.ListIndexBase;
 
 /**
@@ -26,10 +26,12 @@ import org.hibernate.annotations.ListIndexBase;
  */
 @Entity
 @Data
+@JsonInclude(value = JsonInclude.Include.NON_NULL)
 public class Galaxy implements Serializable {
 
     @Id
     @GeneratedValue
+    @JsonIgnore(true)
     private Long id;
     /**
      * name of galaxy
@@ -53,6 +55,7 @@ public class Galaxy implements Serializable {
     @OneToMany(mappedBy = "galaxy", fetch = FetchType.EAGER, cascade = {CascadeType.ALL})
     @ListIndexBase
     @OrderColumn
+    @JsonManagedReference
     private List<ForecastHistory> forecastHistory = new ArrayList<>();
 
     /**
@@ -73,5 +76,10 @@ public class Galaxy implements Serializable {
         this.sun = sun;
         this.planets = planets;
 
+    }
+
+    public void addForescastHistoryToGalaxy(ForecastHistory forecastHistory) {
+        this.forecastHistory.add(forecastHistory);
+        forecastHistory.setGalaxy(this);
     }
 }
