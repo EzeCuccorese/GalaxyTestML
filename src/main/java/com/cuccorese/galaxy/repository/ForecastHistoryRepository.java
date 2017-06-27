@@ -1,6 +1,7 @@
 package com.cuccorese.galaxy.repository;
 
 import com.cuccorese.galaxy.model.ForecastHistory;
+import java.util.List;
 import org.springframework.data.repository.CrudRepository;
 
 /*
@@ -15,4 +16,6 @@ import org.springframework.data.repository.CrudRepository;
 public interface ForecastHistoryRepository extends CrudRepository<ForecastHistory, Long> {
 
     ForecastHistory findByGalaxyIdAndDayNumberEquals(Long galaxy, Integer dayNumber);
+
+    List<ForecastHistory> findByGalaxyId(Long id);
 }

@@ -1,10 +1,10 @@
 package com.cuccorese.galaxy.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import javax.persistence.CascadeType;
@@ -46,16 +46,16 @@ public class Galaxy implements Serializable {
     /**
      * List of planets that has galaxy.
      */
-    @OneToMany(fetch = FetchType.EAGER, cascade = {CascadeType.ALL})
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @ListIndexBase
     @OrderColumn
     private List<Planet> planets;
 
-    @OneToMany(mappedBy = "galaxy", fetch = FetchType.EAGER, cascade = {CascadeType.ALL})
-    @ListIndexBase
-    @OrderColumn
-    @JsonManagedReference
-    private List<ForecastHistory> forecastHistory = new ArrayList<>();
+//    @OneToMany(mappedBy = "galaxy", fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
+//    @ListIndexBase
+//    @OrderColumn
+//    @JsonManagedReference
+//    private Collection<ForecastHistory> forecastHistory = new ArrayList<>();
 
     /**
      * The actual weather for the galaxy.
@@ -77,8 +77,8 @@ public class Galaxy implements Serializable {
 
     }
 
-    public void addForescastHistoryToGalaxy(ForecastHistory forecastHistory) {
-        this.forecastHistory.add(forecastHistory);
-        forecastHistory.setGalaxy(this);
-    }
+//    public void addForescastHistoryToGalaxy(ForecastHistory forecastHistory) {
+//        this.forecastHistory.add(forecastHistory);
+//        forecastHistory.setGalaxy(this);
+//    }
 }

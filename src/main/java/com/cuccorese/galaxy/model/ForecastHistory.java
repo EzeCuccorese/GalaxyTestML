@@ -24,14 +24,14 @@ public class ForecastHistory implements Serializable {
     @JsonIgnore(true)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "galaxy_id")
     @JsonBackReference
     private Galaxy galaxy;
 
     @JsonProperty("dia")
     private Integer dayNumber;
-    
+
     @JsonIgnore(true)
     private Double perimetre = 0.0;
 

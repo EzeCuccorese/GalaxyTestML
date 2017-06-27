@@ -54,7 +54,7 @@ public interface GalaxySystemService {
      * @throws ApiException If the planets is minor to 3, throws the exceptions. The galaxy need 3 planets to calculate
      *                      its weather conditions
      */
-    Galaxy avanceOneDay(Long galaxyId) throws ApiException;
+    ForecastHistory avanceOneDay(Long galaxyId) throws ApiException;
 
     List<Galaxy> findAll();
 

@@ -3,6 +3,7 @@ package com.cuccorese.galaxy;
 import com.cuccorese.galaxy.config.Messages;
 import com.cuccorese.galaxy.exceptions.ApiException;
 import com.cuccorese.galaxy.model.Coordinate;
+import com.cuccorese.galaxy.model.Galaxy;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import javax.transaction.Transactional;
 import org.slf4j.Logger;
@@ -57,10 +58,7 @@ public class SolarSystemApplication {
             //El planeta Betasoide se desplaza con una velocidad angular de 3 grados / día en sentido horario. 
             //Su distancia con respecto al sol es de 2000Km.
             service.addPlanetToGalaxy(-1L, "Betasoide", 2000.0, 4.0, Boolean.TRUE);
-//
-//            for (int i = 0; i < (365 * 10 + 2); i++) {
-//                service.avanceOneDay(-1L);
-//            }
+
         };
     }
 }
