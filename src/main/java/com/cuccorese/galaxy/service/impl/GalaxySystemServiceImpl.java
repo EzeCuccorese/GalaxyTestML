@@ -1,9 +1,9 @@
 package com.cuccorese.galaxy.service.impl;
 
 import com.cuccorese.galaxy.exceptions.ApiException;
-import com.cuccorese.galaxy.exceptions.DayMissingException;
+import com.cuccorese.galaxy.exceptions.DayNotFoundException;
 import com.cuccorese.galaxy.exceptions.FullGalaxyException;
-import com.cuccorese.galaxy.exceptions.GalaxyMissingException;
+import com.cuccorese.galaxy.exceptions.GalaxyNotFoundException;
 import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.model.Coordinate;
 import com.cuccorese.galaxy.model.Galaxy;
@@ -34,12 +34,6 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     @Autowired
     ForecastHistoryRepository forecastRepository;
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see com.cuccorese.galaxy.service.SistemaPlanetriosBO#crearGalaxia(java.lang.String, java.lang.String,
-     * com.cuccorese.galaxy.model.Coordinate)
-     */
     @Override
     public Galaxy createGalaxy(String nameGalaxy, String nameSun, Coordinate coordinatesSun) {
         Star sun = new Star(nameSun, coordinatesSun);
@@ -47,18 +41,12 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         return galaxySystemRepository.save(galaxy);
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see com.cuccorese.galaxy.service.SistemaPlanetriosBO#agregarPlanet(com.cuccorese.sitemaSunar.
-     * sistemaSunar.models.Galaxia, java.lang.String, java.lang.Double, java.lang.Double, java.lang.Boolean)
-     */
     @Override
     public Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
             Boolean rotation) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
         if (galaxy == null) {
-            throw new GalaxyMissingException();
+            throw new GalaxyNotFoundException();
         }
         if (galaxy.getPlanets().size() == 3) {
             throw new FullGalaxyException();
@@ -78,17 +66,11 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         return galaxySystemRepository.save(galaxy);
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see com.cuccorese.galaxy.service.SistemaPlanetriosBO#avanzarDia(com.cuccorese.sitemaSunar. sistemaSunar.
-     * models.Galaxia)
-     */
     @Override
     public ForecastHistory avanceOneDay(Long galaxyId) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
         if (galaxy == null) {
-            throw new GalaxyMissingException();
+            throw new GalaxyNotFoundException();
         }
 
         galaxy.setActualDay(galaxy.getActualDay() + 1);
@@ -99,7 +81,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
         galaxy.getPlanets().stream().
                 map((planet) -> {
-                    incrementADayInPlanet(planet);
+                    moveThePlanet(planet);
                     return planet;
                 }).
                 forEachOrdered((planet) -> {
@@ -115,7 +97,26 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         return (List<Galaxy>) galaxySystemRepository.findAll();
     }
 
-    private void incrementADayInPlanet(Planet planet) {
+    @Override
+    public ForecastHistory findForecastHistory(Integer day, Long galaxyId) throws ApiException {
+        Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+        if (galaxy == null) {
+            throw new GalaxyNotFoundException();
+        }
+        ForecastHistory forecastHistory =
+                forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
+        if (forecastHistory == null) {
+            throw new DayNotFoundException();
+        }
+        return forecastHistory;
+    }
+
+    /**
+     * Move the planet in degrees.
+     *
+     * @param planet
+     */
+    private void moveThePlanet(Planet planet) {
         if (planet.getRotation()) {
 
             planet.setAnglePosition(planet.getAnglePosition() + planet.getAngularVelocity());
@@ -206,20 +207,6 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
             }
         }
         return isMayor;
-    }
-
-    @Override
-    public ForecastHistory findForecastHistory(Integer day, Long galaxyId) throws ApiException {
-        Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
-        if (galaxy == null) {
-            throw new GalaxyMissingException();
-        }
-        ForecastHistory forecastHistory =
-                forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
-        if (forecastHistory == null) {
-            throw new DayMissingException();
-        }
-        return forecastHistory;
     }
 
 }

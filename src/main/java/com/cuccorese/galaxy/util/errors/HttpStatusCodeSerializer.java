@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
 
 /**
- * Serializa {@link HttpStatus} usando el valor en lugar del Name.
+ * Serialize {@link HttpStatus} using value instead of name.
  *
  * @author Ezequiel
  *

@@ -9,7 +9,7 @@ import javax.persistence.Id;
 import lombok.Data;
 
 /**
- * This model describe a coordinate point. X and Y in the Cartesian plane.
+ * This model describe a coordinate point. Latitude and Longitude in the Cartesian plane.
  *
  * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *

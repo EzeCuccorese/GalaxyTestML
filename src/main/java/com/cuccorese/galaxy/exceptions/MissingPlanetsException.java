@@ -10,8 +10,6 @@ import com.cuccorese.galaxy.util.errors.GeneralErrors;
  */
 public class MissingPlanetsException extends ApiException {
 
-    private static final long serialVersionUID = 8765473371326441297L;
-
     public MissingPlanetsException() {
         super(GeneralErrors.MISSING_PLANETS, null);
     }

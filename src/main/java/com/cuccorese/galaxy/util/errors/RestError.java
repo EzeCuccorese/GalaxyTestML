@@ -22,7 +22,7 @@ import lombok.ToString;
  */
 @Data
 @ToString
-@EqualsAndHashCode(of = {"mail", "password"})
+@EqualsAndHashCode(of = {"status", "path", "errorType"})
 @JsonInclude(value = Include.NON_NULL)
 public class RestError {
 
@@ -51,7 +51,7 @@ public class RestError {
         this.status = status;
         this.errorType = errorType;
         this.description = StringUtils.isNotEmpty(exceptionDescription) ?
-                 exceptionDescription + " - " + apiErrorDescription : apiErrorDescription;
+                exceptionDescription + " - " + apiErrorDescription : apiErrorDescription;
         this.time = time;
         this.path = path;
     }

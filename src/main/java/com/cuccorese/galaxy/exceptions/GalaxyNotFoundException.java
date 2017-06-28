@@ -8,13 +8,15 @@ package com.cuccorese.galaxy.exceptions;
 import com.cuccorese.galaxy.util.errors.GeneralErrors;
 
 /**
+ * Throws the exception when the galaxy not found.
  *
  * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  */
-public class DayMissingException extends ApiException {
+public class GalaxyNotFoundException extends ApiException {
 
-    public DayMissingException() {
-        super(GeneralErrors.MISSING_DAY, null);
+    private static final long serialVersionUID = 2549832339682820467L;
+
+    public GalaxyNotFoundException() {
+        super(GeneralErrors.MISSING_GALAXY, null);
     }
-
 }

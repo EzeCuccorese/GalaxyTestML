@@ -14,8 +14,13 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import lombok.Data;
 
-@Entity
+/**
+ * This model describe a history day in the weather.
+ *
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
+ */
 @Data
+@Entity
 @JsonInclude(value = JsonInclude.Include.NON_NULL)
 public class ForecastHistory implements Serializable {
 

@@ -10,11 +10,15 @@ public interface ApiError {
 
     /**
      * Define a error type.
+     *
+     * @return the type error.
      */
     ErrorType getErrorType();
 
     /**
      * Describes the error for the client side
+     *
+     * @return the code error for messages.
      */
-    String getDescription();
+    String getCodeMessage();
 }

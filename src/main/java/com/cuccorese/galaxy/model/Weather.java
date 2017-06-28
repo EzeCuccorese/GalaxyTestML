@@ -2,6 +2,11 @@ package com.cuccorese.galaxy.model;
 
 import com.fasterxml.jackson.annotation.JsonValue;
 
+/**
+ * Enumerates the possible states of time.
+ *
+ * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
+ */
 public enum Weather {
     DROUGHT("Sequia", "Los planets alineados juntos al sun"),
     RAINS("Lluvia", "Triangulo entre los planets y el sun al medio"),

@@ -1,9 +1,7 @@
 package com.cuccorese.galaxy;
 
 import com.cuccorese.galaxy.config.Messages;
-import com.cuccorese.galaxy.exceptions.ApiException;
 import com.cuccorese.galaxy.model.Coordinate;
-import com.cuccorese.galaxy.model.Galaxy;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import javax.transaction.Transactional;
 import org.slf4j.Logger;
@@ -29,12 +27,17 @@ public class SolarSystemApplication {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(SolarSystemApplication.class);
 
+    /**
+     * The start point of the app.
+     *
+     * @param args
+     */
     public static void main(String[] args) {
         SpringApplication.run(SolarSystemApplication.class, args);
     }
 
     /**
-     * Runner for the first data in the application. With the base of the guide.
+     * Runner for the first data in the application. Based of the guide.
      *
      * @param service  service of galaxy.
      * @param messages message util.

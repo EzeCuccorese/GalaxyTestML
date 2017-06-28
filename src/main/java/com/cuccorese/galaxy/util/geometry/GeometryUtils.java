@@ -26,6 +26,15 @@ public class GeometryUtils {
                 getLongitude(), 2));
     }
 
+    /**
+     * Check if three points are collinear to each other.
+     *
+     * @param pA
+     * @param pB
+     * @param pC
+     *
+     * @return true/false
+     */
     public static Boolean threeCollinearPoints(Coordinate pA, Coordinate pB, Coordinate pC) {
         double distanceAC = distanceBetweenTwoPoints(pA, pC);
         double distanceAB = distanceBetweenTwoPoints(pA, pB);
@@ -37,6 +46,15 @@ public class GeometryUtils {
                 maxDistance == (distanceAC + distanceBC);
     }
 
+    /**
+     * Calculate the perimeter formed by a triangle of three points.
+     *
+     * @param p1
+     * @param p2
+     * @param p3
+     *
+     * @return the perimeter value.
+     */
     public static double calculatePerimeter(Coordinate p1, Coordinate p2, Coordinate p3) {
         return distanceBetweenTwoPoints(p1, p2) + distanceBetweenTwoPoints(p1, p3) + distanceBetweenTwoPoints(p3, p2);
     }
@@ -87,6 +105,14 @@ public class GeometryUtils {
                 orientationCASun >= 0);
     }
 
+    /**
+     * Moves the coordinates of the point of a circle, given its angle, center and its radius.
+     *
+     * @param planetCoordinate
+     * @param radio
+     * @param actualAngle
+     * @param centralPoint
+     */
     public static void moveTheCirclePoint(Coordinate planetCoordinate, Double radio, Double actualAngle,
             Coordinate centralPoint) {
         planetCoordinate.setLatitude(radio * Math.sin(Math.toRadians(actualAngle)) + centralPoint.getLatitude());

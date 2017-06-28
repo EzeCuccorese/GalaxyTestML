@@ -10,26 +10,37 @@ package com.cuccorese.galaxy.util.errors;
 public enum GeneralErrors implements ApiError {
 
     // Described a general errors
-    ERROR_INESPERADO(ErrorType.GENERAL_ERROR, "Ocurrio un error inesperado"),
-    ARGUMENTOS_INVALIDOS(ErrorType.GENERAL_ERROR, "Los argumentos del metodo no son validos."),
+    UNSPECTED_ERROR(ErrorType.GENERAL_ERROR, "system.error.unspected"),
+    ARGUMENTOS_INVALIDOS(ErrorType.GENERAL_ERROR, "user.error.arguments"),
+    // Described a system errors
+    SYSTEM_ERROR(ErrorType.SYSTEM_ERROR, "system.error"),
+    SYSTEM_NOSTATUS(ErrorType.SYSTEM_ERROR, "system.error.noStatus"),
+    SYSTEM_INVALID_MESSAGE(ErrorType.SYSTEM_ERROR, "system.error.invalid.message"),
+    SYSTEM_MEDIA_TYPE(ErrorType.SYSTEM_ERROR, "system.error.media.type"),
+    SYSTEM_UNSUPPORTED(ErrorType.SYSTEM_ERROR, "system.error.unsupported.method"),
+    SYSTEM_REST(ErrorType.SYSTEM_ERROR, "system.error.rest"),
     // Described a business errors
-    MISSING_GALAXY(ErrorType.BUSINESS_ERROR, "Galaxia inexistente."),
-    FULL_GALAXY(ErrorType.BUSINESS_ERROR, "En la galaxia entran como máximo 3 planetas y esta llena."),
-    MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "Faltan planetas en la galaxía para calcular el clima."),
-    MISSING_DAY(ErrorType.BUSINESS_ERROR, "No se encuentra registrado el día.");
+    USER_INVALID_MESSAGE(ErrorType.BUSINESS_ERROR, "user.error.invalid.message"),
+    USER_UNSUPPORTED(ErrorType.BUSINESS_ERROR, "user.error.unsupported.method"),
+    USER_BINDING(ErrorType.BUSINESS_ERROR, "user.error.binding"),
+    USER_MEDIA_TYPE(ErrorType.BUSINESS_ERROR, "user.error.media.type"),
+    MISSING_GALAXY(ErrorType.BUSINESS_ERROR, "user.inexistent.galaxy"),
+    FULL_GALAXY(ErrorType.BUSINESS_ERROR, "user.max.planets"),
+    MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "user.min.planets"),
+    NOTFOUND_DAY(ErrorType.BUSINESS_ERROR, "user.notfound.day");
 
     private final ErrorType tipoError;
 
-    private final String descripcion;
+    private final String codeMessage;
 
-    private GeneralErrors(ErrorType tipoError, String descripcion) {
+    private GeneralErrors(ErrorType tipoError, String codeMessage) {
         this.tipoError = tipoError;
-        this.descripcion = descripcion;
+        this.codeMessage = codeMessage;
     }
 
     @Override
-    public String getDescription() {
-        return descripcion;
+    public String getCodeMessage() {
+        return codeMessage;
     }
 
     @Override

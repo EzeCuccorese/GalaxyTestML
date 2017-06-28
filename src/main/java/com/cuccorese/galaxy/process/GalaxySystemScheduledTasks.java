@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.cuccorese.galaxy.process;
 
 import com.cuccorese.galaxy.config.Messages;
@@ -24,6 +19,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
+ * The scheduled task for calculate a ten years of forecast.
  *
  * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  */
@@ -55,6 +51,7 @@ public class GalaxySystemScheduledTasks {
     @Transactional
     public void calculateTenYearsOfWeather() {
         LOGGER.info(messages.get("proceso.iniciando"));
+        //TODO Averiguar como correr el job cada 10 anios.
         service.findAll().
                 forEach((galaxy) -> {
                     //Add 2 days for leap years

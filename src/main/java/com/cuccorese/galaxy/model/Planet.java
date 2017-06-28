@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * This model described a planet
+ * This model described a planet. Inherited from an Star.
  *
  * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *

@@ -3,7 +3,7 @@ package com.cuccorese.galaxy.exceptions;
 import com.cuccorese.galaxy.util.errors.ApiError;
 
 /**
- * Api exception for cath all errors for the front client.
+ * Api exception for thorws all errors in the app.
  *
  * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  *
@@ -17,13 +17,9 @@ public class ApiException extends Exception {
     private final String description;
 
     public ApiException(ApiError apiError, Throwable cause) {
-        super(buildErrorMessage(apiError), cause);
+        super(cause);
         this.errorType = apiError;
-        this.description = apiError.getDescription();
-    }
-
-    private static String buildErrorMessage(ApiError error) {
-        return new StringBuilder().append(error.getErrorType()).append(" : ").append(error.getDescription()).toString();
+        this.description = apiError.getCodeMessage();
     }
 
     /**

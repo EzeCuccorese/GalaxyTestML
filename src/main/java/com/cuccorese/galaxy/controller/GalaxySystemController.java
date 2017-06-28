@@ -29,6 +29,15 @@ public class GalaxySystemController {
     @Autowired
     GalaxySystemService galaxySystemService;
 
+    /**
+     * Create a galaxy.
+     *
+     * @param galaxyName
+     * @param sunName        this parameter is optional
+     * @param sunCoordinates
+     *
+     * @return a new galaxy
+     */
     @ResponseBody
     @RequestMapping(value = "/create", method = RequestMethod.PUT)
     public Galaxy createGalaxy(@RequestParam(value = "galaxyName") String galaxyName,
@@ -38,12 +47,30 @@ public class GalaxySystemController {
         return galaxySystemService.createGalaxy(galaxyName, sunName, sunCoordinates);
     }
 
+    /**
+     * Find and list all galaxies.
+     *
+     * @return
+     */
     @ResponseBody
     @RequestMapping(value = "/findAll", method = RequestMethod.GET)
     public List<Galaxy> findAll() {
         return galaxySystemService.findAll();
     }
 
+    /**
+     * Add a planet to galaxy.
+     *
+     * @param name
+     * @param galaxyId            is optional.
+     * @param distanceToSun
+     * @param angularVelocity
+     * @param rotationOrientation
+     *
+     * @return
+     *
+     * @throws ApiException
+     */
     @ResponseBody
     @RequestMapping(value = "/addPlanet", method = RequestMethod.PUT)
     public Galaxy addPlanetToGalaxy(@RequestParam(value = "name") String name, @RequestParam(value = "galaxyId",
@@ -55,6 +82,16 @@ public class GalaxySystemController {
                 addPlanetToGalaxy(galaxyId, name, distanceToSun, angularVelocity, rotationOrientation);
     }
 
+    /**
+     * Check the weather in a day.
+     *
+     * @param day
+     * @param galaxyId is optional.
+     *
+     * @return
+     *
+     * @throws ApiException
+     */
     @ResponseBody
     @RequestMapping(value = "/clima", method = RequestMethod.GET)
     public ForecastHistory weather(@RequestParam(value = "dia") Integer day, @RequestParam(value = "galaxyId",

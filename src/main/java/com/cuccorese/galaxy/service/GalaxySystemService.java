@@ -3,8 +3,6 @@ package com.cuccorese.galaxy.service;
 import com.cuccorese.galaxy.exceptions.ApiException;
 import java.util.List;
 
-import com.cuccorese.galaxy.exceptions.FullGalaxyException;
-import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.model.Coordinate;
 import com.cuccorese.galaxy.model.ForecastHistory;
 import com.cuccorese.galaxy.model.Galaxy;
@@ -56,8 +54,23 @@ public interface GalaxySystemService {
      */
     ForecastHistory avanceOneDay(Long galaxyId) throws ApiException;
 
+    /**
+     * Search for all galaxies in the system.
+     *
+     * @return
+     */
     List<Galaxy> findAll();
 
-    public ForecastHistory findForecastHistory(Integer day, Long galaxyId) throws ApiException;
+    /**
+     * Look for the weather that happened on that day.
+     *
+     * @param day      the day to look for.
+     * @param galaxyId the galaxy id.
+     *
+     * @return The forecast.
+     *
+     * @throws ApiException if the galaxy or day don't exist.
+     */
+    ForecastHistory findForecastHistory(Integer day, Long galaxyId) throws ApiException;
 
 }
