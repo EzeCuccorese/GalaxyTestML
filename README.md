@@ -6,7 +6,6 @@ Este proyecto calcula los climas en una galaxia lejana según lo descripto en: *
 
 ##Se utilizaron los siguientes módulos de Spring:
 * spring-boot-starter-web
-* spring-boot-starter-batch
 * spring-boot-starter-data-jpa
 
 ##Se utilizo el proyecto Lombok
