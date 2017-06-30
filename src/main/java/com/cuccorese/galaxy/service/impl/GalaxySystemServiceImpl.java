@@ -80,7 +80,12 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
         galaxy.getPlanets().stream().
                 map((planet) -> {
-                    return movePlanet(planet, galaxy.getSun().getCoordinate());
+                    movePlanet(planet);
+                    return planet;
+                }).
+                forEachOrdered((planet) -> {
+                    GeometryUtils.moveTheCirclePoint(planet.getCoordinate(), planet.getDistanceToSun(), planet.
+                            getAnglePosition(), galaxy.getSun().getCoordinate());
                 });
 
         return this.setWeather(galaxy);
@@ -110,7 +115,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      *
      * @param planet
      */
-    private Planet movePlanet(Planet planet, Coordinate sunCoordinates) {
+    private void movePlanet(Planet planet) {
         if (planet.getRotation()) {
 
             planet.setAnglePosition(planet.getAnglePosition() + planet.getAngularVelocity());
@@ -125,9 +130,6 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
                 planet.setAnglePosition(planet.getAnglePosition() + 360);
             }
         }
-        GeometryUtils.moveTheCirclePoint(planet.getCoordinate(), planet.getDistanceToSun(), planet.
-                getAnglePosition(), sunCoordinates);
-        return planet;
     }
 
     /**
