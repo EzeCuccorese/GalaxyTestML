@@ -2,6 +2,7 @@ package com.cuccorese.galaxy.repository;
 
 import com.cuccorese.galaxy.model.ForecastHistory;
 import java.util.List;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
 /**
@@ -29,4 +30,10 @@ public interface ForecastHistoryRepository extends CrudRepository<ForecastHistor
      * @return A list with all forecast.
      */
     List<ForecastHistory> findByGalaxyId(Long id);
+    
+    @Query("select f from ForecastHistory f "
+            + "where galaxy.id = :id and "
+            + "perimetre = (select coalesce(max(perimetre), 0) from  ForecastHistory) "
+            + "and perimetre != :perimetre")
+    List<ForecastHistory> findMaxPerimetres(Long id, Double perimeter);
 }

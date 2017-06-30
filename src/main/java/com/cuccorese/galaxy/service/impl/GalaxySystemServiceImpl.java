@@ -21,7 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
- * Implementation for galaxys operation. CRUD and weather calculate.
+ * Implementation for galaxy operation. CRUD and weather calculate.
  *
  * @author Ezequiel Cuccorese <ezequiel.cuccorese@gmail.com>
  */
@@ -42,7 +42,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     }
 
     @Override
-    public Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
+    public Galaxy addPlanet(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
             Boolean rotation) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
         if (galaxy == null) {
@@ -67,26 +67,20 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     }
 
     @Override
-    public ForecastHistory avanceOneDay(Long galaxyId) throws ApiException {
+    public ForecastHistory avanceDay(Long galaxyId) throws ApiException {
         Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
         if (galaxy == null) {
             throw new GalaxyNotFoundException();
         }
-
-        galaxy.setActualDay(galaxy.getActualDay() + 1);
-
         if (galaxy.getPlanets().size() != 3) {
             throw new MissingPlanetsException();
         }
 
+        galaxy.setActualDay(galaxy.getActualDay() + 1);
+
         galaxy.getPlanets().stream().
                 map((planet) -> {
-                    moveThePlanet(planet);
-                    return planet;
-                }).
-                forEachOrdered((planet) -> {
-                    GeometryUtils.moveTheCirclePoint(planet.getCoordinate(), planet.getDistanceToSun(), planet.
-                            getAnglePosition(), galaxy.getSun().getCoordinate());
+                    return movePlanet(planet, galaxy.getSun().getCoordinate());
                 });
 
         return this.setWeather(galaxy);
@@ -103,8 +97,8 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         if (galaxy == null) {
             throw new GalaxyNotFoundException();
         }
-        ForecastHistory forecastHistory =
-                forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
+        ForecastHistory forecastHistory
+                = forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
         if (forecastHistory == null) {
             throw new DayNotFoundException();
         }
@@ -116,7 +110,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      *
      * @param planet
      */
-    private void moveThePlanet(Planet planet) {
+    private Planet movePlanet(Planet planet, Coordinate sunCoordinates) {
         if (planet.getRotation()) {
 
             planet.setAnglePosition(planet.getAnglePosition() + planet.getAngularVelocity());
@@ -131,10 +125,14 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
                 planet.setAnglePosition(planet.getAnglePosition() + 360);
             }
         }
+        GeometryUtils.moveTheCirclePoint(planet.getCoordinate(), planet.getDistanceToSun(), planet.
+                getAnglePosition(), sunCoordinates);
+        return planet;
     }
 
     /**
-     * Sets the current atmosphere of galaxy and counts the periods that had the galaxy
+     * Sets the current atmosphere of galaxy and counts the periods that had the
+     * galaxy
      *
      * @param galaxy The galaxy for calculate the weather conditions.
      */
@@ -168,7 +166,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
             galaxy.setPeriodsOfRain(galaxy.getPeriodsOfRain() + 1);
 
-            if (isMajorPerimetre(galaxy, perimeter)) {
+            if (isMaxPerimetre(galaxy, perimeter)) {
                 galaxy.setActualWeather(Weather.HEAVY_RAINS);
             } else {
                 galaxy.setActualWeather(Weather.RAINS);
@@ -189,24 +187,27 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
      *
      * @return true/false
      */
-    private Boolean isMajorPerimetre(Galaxy galaxy, Double perimeter) {
-        Boolean isMayor = Boolean.FALSE;
+    private Boolean isMaxPerimetre(Galaxy galaxy, Double perimeter) {
+        List<ForecastHistory> forecasts = forecastRepository.findMaxPerimetres(galaxy.getId(), perimeter);
 
-        for (ForecastHistory forecast : forecastRepository.findByGalaxyId(galaxy.getId())) {
-            if (forecast.getPerimetre() != 0) {
-                if (perimeter >= forecast.getPerimetre()) {
-                    forecast.setWeather(perimeter.equals(forecast.getPerimetre()) ? forecast.getWeather() :
-                            Weather.RAINS);
-                    isMayor = Boolean.TRUE;
-                    forecastRepository.save(forecast);
-                }
-                if (perimeter < forecast.getPerimetre()) {
-                    isMayor = Boolean.FALSE;
-                    break;
-                }
+        if (!forecasts.isEmpty()) {
+            if (forecasts.get(0).getPerimetre() > perimeter) {
+                return Boolean.FALSE;
             }
+            forecasts.stream().filter((forecast) -> (forecast.getWeather() == Weather.HEAVY_RAINS))
+                    .forEach((forecast) -> {
+                        forecast.setWeather(Weather.RAINS);
+                        forecastRepository.save(forecasts);
+                    });
+            forecasts.stream().forEach((forecast) -> {
+                if (forecast.getWeather() == Weather.HEAVY_RAINS) {
+                    forecast.setWeather(Weather.RAINS);
+                    forecastRepository.save(forecasts);
+                }
+            });
         }
-        return isMayor;
+
+        return Boolean.TRUE;
     }
 
 }

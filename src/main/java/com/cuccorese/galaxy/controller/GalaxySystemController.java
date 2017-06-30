@@ -78,8 +78,7 @@ public class GalaxySystemController {
             @RequestParam(value = "angularVelocity") Double angularVelocity,
             @RequestParam(value = "rotationOrientation") Boolean rotationOrientation) throws ApiException {
 
-        return galaxySystemService.
-                addPlanetToGalaxy(galaxyId, name, distanceToSun, angularVelocity, rotationOrientation);
+        return galaxySystemService.addPlanet(galaxyId, name, distanceToSun, angularVelocity, rotationOrientation);
     }
 
     /**

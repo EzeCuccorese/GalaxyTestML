@@ -48,12 +48,6 @@ public class Galaxy implements Serializable {
     @OrderColumn
     private List<Planet> planets;
 
-//    @OneToMany(mappedBy = "galaxy", fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
-//    @ListIndexBase
-//    @OrderColumn
-//    @JsonManagedReference
-//    private Collection<ForecastHistory> forecastHistory = new ArrayList<>();
-
     /**
      * The actual weather for the galaxy.
      */
@@ -74,8 +68,4 @@ public class Galaxy implements Serializable {
 
     }
 
-//    public void addForescastHistoryToGalaxy(ForecastHistory forecastHistory) {
-//        this.forecastHistory.add(forecastHistory);
-//        forecastHistory.setGalaxy(this);
-//    }
 }

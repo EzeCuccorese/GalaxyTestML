@@ -19,12 +19,12 @@ public interface GalaxySystemService {
      * create a new galaxy with its sun and the coordinates of the sun in the Cartesian plane.
      *
      * @param nameGalaxia    Name of galaxy.
-     * @param NameSun        Name of sun.
+     * @param nameSun        Name of sun.
      * @param coordinatesSun coordinates of sun.
      *
      * @return the new galaxy created.
      */
-    Galaxy createGalaxy(String nameGalaxia, String NameSun, Coordinate coordinatesSun);
+    Galaxy createGalaxy(String nameGalaxia, String nameSun, Coordinate coordinatesSun);
 
     /**
      * Add a planet to galaxy.
@@ -39,7 +39,7 @@ public interface GalaxySystemService {
      *
      * @throws ApiException if the galaxy is full (3 planet) throws the exception
      */
-    Galaxy addPlanetToGalaxy(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
+    Galaxy addPlanet(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
             Boolean rotation) throws ApiException;
 
     /**
@@ -52,7 +52,7 @@ public interface GalaxySystemService {
      * @throws ApiException If the planets is minor to 3, throws the exceptions. The galaxy need 3 planets to calculate
      *                      its weather conditions
      */
-    ForecastHistory avanceOneDay(Long galaxyId) throws ApiException;
+    ForecastHistory avanceDay(Long galaxyId) throws ApiException;
 
     /**
      * Search for all galaxies in the system.

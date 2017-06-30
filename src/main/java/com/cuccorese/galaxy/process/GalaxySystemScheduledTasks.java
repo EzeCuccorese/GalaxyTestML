@@ -58,7 +58,7 @@ public class GalaxySystemScheduledTasks {
                     Collection<ForecastHistory> forecasts = new ArrayList<>();
                     for (int i = 0; i < (365 * 10 + 2); i++) {
                         try {
-                            forecasts.add(service.avanceOneDay(galaxy.getId()));
+                            forecasts.add(service.avanceDay(galaxy.getId()));
                         } catch (ApiException ex) {
                             LOGGER.error(messages.get("proceso.faltanplanetas"), ex);
                         }

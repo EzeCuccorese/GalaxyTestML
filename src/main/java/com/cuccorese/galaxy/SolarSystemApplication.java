@@ -52,15 +52,15 @@ public class SolarSystemApplication {
             service.createGalaxy("Galaxia Mercadera", "SunStart", new Coordinate(0.0, 0.0));
             //El planeta Ferengi se desplaza con una velocidad angular de 1 grados/dia en sentido
             //horario. Su distancia con respecto al sol es de 500Km.
-            service.addPlanetToGalaxy(-1L, "Ferengi", 500.0, 1.0, Boolean.TRUE);
+            service.addPlanet(-1L, "Ferengi", 500.0, 1.0, Boolean.TRUE);
 
             //El planeta Vulcano se desplaza con una velocidad angular de 5 grados / día 
             //en sentido anti­horario, su distancia con respecto al sol es de 1000Km.
-            service.addPlanetToGalaxy(-1L, "Vulcano", 1000.0, 5.0, Boolean.FALSE);
+            service.addPlanet(-1L, "Vulcano", 1000.0, 5.0, Boolean.FALSE);
 
             //El planeta Betasoide se desplaza con una velocidad angular de 3 grados / día en sentido horario. 
             //Su distancia con respecto al sol es de 2000Km.
-            service.addPlanetToGalaxy(-1L, "Betasoide", 2000.0, 4.0, Boolean.TRUE);
+            service.addPlanet(-1L, "Betasoide", 2000.0, 4.0, Boolean.TRUE);
 
         };
     }
