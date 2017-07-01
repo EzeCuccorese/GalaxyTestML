@@ -58,31 +58,19 @@ public class GalaxySystemScheduledTasks {
                     Collection<ForecastHistory> forecasts = new ArrayList<>();
                     for (int i = 0; i < (365 * 10 + 2); i++) {
                         try {
-                            forecasts.add(service.avanceDay(galaxy.getId()));
+                            if (i % batchSize == 0) {
+                                // Flush a batch of inserts and release memory.
+                                entityManager.flush();
+                                entityManager.clear();
+                            }
+                            persistOrMerge(service.avanceDay(galaxy.getId()));
                         } catch (ApiException ex) {
                             LOGGER.error(messages.get("proceso.faltanplanetas"), ex);
                         }
                     }
                     galaxyRepository.save(galaxy);
-                    bulkSave(forecasts);
-
                 });
 
-    }
-
-    private <T extends ForecastHistory> Collection<T> bulkSave(Collection<T> entities) {
-        final List<T> savedEntities = new ArrayList<>(entities.size());
-        int i = 0;
-        for (T t : entities) {
-            savedEntities.add(persistOrMerge(t));
-            i++;
-            if (i % batchSize == 0) {
-                // Flush a batch of inserts and release memory.
-                entityManager.flush();
-                entityManager.clear();
-            }
-        }
-        return savedEntities;
     }
 
     private <T extends ForecastHistory> T persistOrMerge(T t) {

@@ -11,12 +11,15 @@ import com.cuccorese.galaxy.model.Planet;
 import com.cuccorese.galaxy.model.Star;
 import com.cuccorese.galaxy.model.Weather;
 import com.cuccorese.galaxy.model.ForecastHistory;
+import com.cuccorese.galaxy.process.GalaxySystemScheduledTasks;
 import com.cuccorese.galaxy.repository.ForecastHistoryRepository;
 import com.cuccorese.galaxy.repository.GalaxySystemRepository;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import com.cuccorese.galaxy.util.geometry.GeometryUtils;
 import java.util.ArrayList;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +30,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class GalaxySystemServiceImpl implements GalaxySystemService {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(GalaxySystemService.class);
 
     @Autowired
     GalaxySystemRepository galaxySystemRepository;
@@ -196,16 +201,14 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
             if (forecasts.get(0).getPerimetre() > perimeter) {
                 return Boolean.FALSE;
             }
-            forecasts.stream().filter((forecast) -> (forecast.getWeather() == Weather.HEAVY_RAINS))
-                    .forEach((forecast) -> {
-                        forecast.setWeather(Weather.RAINS);
-                        forecastRepository.save(forecasts);
-                    });
-            forecasts.stream().forEach((forecast) -> {
-                if (forecast.getWeather() == Weather.HEAVY_RAINS) {
-                    forecast.setWeather(Weather.RAINS);
-                    forecastRepository.save(forecasts);
-                }
+
+            forecasts.stream().filter((forecast) -> {
+                LOGGER.info("Clima actual: " + forecast.getWeather());
+                return (forecast.getWeather() == Weather.HEAVY_RAINS);
+            }).forEach((forecast) -> {
+                LOGGER.info("Cambiando clima del día : " + forecast.getDayNumber());
+                forecast.setWeather(Weather.RAINS);
+                forecastRepository.save(forecasts);
             });
         }
 
