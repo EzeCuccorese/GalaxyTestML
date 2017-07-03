@@ -1,0 +1,31 @@
+carga.inicial: Carga inicial de planetas en la galaxia
+---
+#Proccess messages.
+proceso:
+    iniciando: Iniciando el proceso
+    faltanplanetas: Faltan cargar planetas
+---
+#System messages
+system:
+    #errors
+    error:
+        generic:  An error has ocurred on {}
+        noStatus: No response status was specified in the exception
+        invalid.message: An invalid message was detected for {}
+        media.type: An message with a unsupported media type was received on {}
+        unsupported.method: An unsupported method was received on {}
+        rest: A rest argument is not valid {}
+        unspected: Ocurrio un error inesperado
+---
+#Users errors
+user:
+    error:
+        invalid.message: An invalid message was received
+        media.type: The media type received is not supported
+        unsupported.method: Method not supported
+        binding: One of the values provided is not supported or has an invalid format
+        arguments: Los argumentos del metodo no son validos.
+        inexistent.galaxy: Galaxia inexistente.
+        max.planets: En la galaxia entran como máximo 3 planetas y esta llena.
+        min.planets: Faltan planetas en la galaxía para calcular el clima.
+        notfound.day:  No se encuentra registrado el día.

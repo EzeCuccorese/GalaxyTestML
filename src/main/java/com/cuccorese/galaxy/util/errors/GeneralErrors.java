@@ -13,7 +13,7 @@ public enum GeneralErrors implements ApiError {
     UNSPECTED_ERROR(ErrorType.GENERAL_ERROR, "system.error.unspected"),
     ARGUMENTOS_INVALIDOS(ErrorType.GENERAL_ERROR, "user.error.arguments"),
     // Described a system errors
-    SYSTEM_ERROR(ErrorType.SYSTEM_ERROR, "system.error"),
+    SYSTEM_ERROR(ErrorType.SYSTEM_ERROR, "system.error.generic"),
     SYSTEM_NOSTATUS(ErrorType.SYSTEM_ERROR, "system.error.noStatus"),
     SYSTEM_INVALID_MESSAGE(ErrorType.SYSTEM_ERROR, "system.error.invalid.message"),
     SYSTEM_MEDIA_TYPE(ErrorType.SYSTEM_ERROR, "system.error.media.type"),
@@ -24,10 +24,10 @@ public enum GeneralErrors implements ApiError {
     USER_UNSUPPORTED(ErrorType.BUSINESS_ERROR, "user.error.unsupported.method"),
     USER_BINDING(ErrorType.BUSINESS_ERROR, "user.error.binding"),
     USER_MEDIA_TYPE(ErrorType.BUSINESS_ERROR, "user.error.media.type"),
-    MISSING_GALAXY(ErrorType.BUSINESS_ERROR, "user.inexistent.galaxy"),
-    FULL_GALAXY(ErrorType.BUSINESS_ERROR, "user.max.planets"),
-    MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "user.min.planets"),
-    NOTFOUND_DAY(ErrorType.BUSINESS_ERROR, "user.notfound.day");
+    MISSING_GALAXY(ErrorType.BUSINESS_ERROR, "user.error.inexistent.galaxy"),
+    FULL_GALAXY(ErrorType.BUSINESS_ERROR, "user.error.max.planets"),
+    MISSING_PLANETS(ErrorType.BUSINESS_ERROR, "user.error.min.planets"),
+    NOTFOUND_DAY(ErrorType.BUSINESS_ERROR, "user.error.notfound.day");
 
     private final ErrorType tipoError;
 
