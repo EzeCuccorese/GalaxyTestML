@@ -2,7 +2,7 @@ package com.cuccorese.galaxy.process;
 
 import com.cuccorese.galaxy.config.Messages;
 import com.cuccorese.galaxy.exceptions.ApiException;
-import com.cuccorese.galaxy.model.ForecastHistory;
+import com.cuccorese.galaxy.domain.ForecastHistory;
 import com.cuccorese.galaxy.repository.GalaxySystemRepository;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import java.util.ArrayList;

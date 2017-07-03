@@ -5,7 +5,7 @@
  */
 package com.cuccorese.galaxy.util.geometry;
 
-import com.cuccorese.galaxy.model.Coordinate;
+import com.cuccorese.galaxy.domain.Coordinate;
 
 /**
  *

@@ -1,7 +1,7 @@
 package com.cuccorese.galaxy;
 
 import com.cuccorese.galaxy.config.Messages;
-import com.cuccorese.galaxy.model.Coordinate;
+import com.cuccorese.galaxy.domain.Coordinate;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 import javax.transaction.Transactional;
 import org.slf4j.Logger;

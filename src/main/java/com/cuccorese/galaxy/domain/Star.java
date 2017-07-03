@@ -1,4 +1,4 @@
-package com.cuccorese.galaxy.model;
+package com.cuccorese.galaxy.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;

@@ -1,4 +1,4 @@
-package com.cuccorese.galaxy.controller;
+package com.cuccorese.galaxy.web;
 
 import com.cuccorese.galaxy.exceptions.ApiException;
 import java.util.List;
@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.cuccorese.galaxy.model.Coordinate;
-import com.cuccorese.galaxy.model.ForecastHistory;
-import com.cuccorese.galaxy.model.Galaxy;
+import com.cuccorese.galaxy.domain.Coordinate;
+import com.cuccorese.galaxy.domain.ForecastHistory;
+import com.cuccorese.galaxy.domain.Galaxy;
 import com.cuccorese.galaxy.service.GalaxySystemService;
 
 /**

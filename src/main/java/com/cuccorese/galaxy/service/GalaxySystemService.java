@@ -3,9 +3,9 @@ package com.cuccorese.galaxy.service;
 import com.cuccorese.galaxy.exceptions.ApiException;
 import java.util.List;
 
-import com.cuccorese.galaxy.model.Coordinate;
-import com.cuccorese.galaxy.model.ForecastHistory;
-import com.cuccorese.galaxy.model.Galaxy;
+import com.cuccorese.galaxy.domain.Coordinate;
+import com.cuccorese.galaxy.domain.ForecastHistory;
+import com.cuccorese.galaxy.domain.Galaxy;
 
 /**
  * That interface create a galaxy and administered its stars

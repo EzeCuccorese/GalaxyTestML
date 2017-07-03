@@ -1,6 +1,6 @@
 package com.cuccorese.galaxy.repository;
 
-import com.cuccorese.galaxy.model.ForecastHistory;
+import com.cuccorese.galaxy.domain.ForecastHistory;
 import java.util.List;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
