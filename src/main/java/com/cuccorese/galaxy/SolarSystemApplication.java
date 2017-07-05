@@ -21,7 +21,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  */
 @EnableScheduling
 @SpringBootApplication
-@EntityScan(basePackages = {"com.cuccorese.galaxy.model"})
+@EntityScan(basePackages = {"com.cuccorese.galaxy.domain"})
 @EnableJpaRepositories(basePackages = {"com.cuccorese.galaxy.repository"})
 public class SolarSystemApplication {
 

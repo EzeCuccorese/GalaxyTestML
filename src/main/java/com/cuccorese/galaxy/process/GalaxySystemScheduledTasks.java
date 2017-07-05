@@ -52,24 +52,24 @@ public class GalaxySystemScheduledTasks {
     public void calculateTenYearsOfWeather() {
         LOGGER.info(messages.get("proceso.iniciando"));
         //TODO Averiguar como correr el job cada 10 anios.
-        service.findAll().
-                forEach((galaxy) -> {
-                    //Add 2 days for leap years
-                    Collection<ForecastHistory> forecasts = new ArrayList<>();
-                    for (int i = 0; i < (365 * 10 + 2); i++) {
-                        try {
-                            if (i % batchSize == 0) {
-                                // Flush a batch of inserts and release memory.
-                                entityManager.flush();
-                                entityManager.clear();
-                            }
-                            persistOrMerge(service.avanceDay(galaxy.getId()));
-                        } catch (ApiException ex) {
-                            LOGGER.error(messages.get("proceso.faltanplanetas"), ex);
-                        }
-                    }
-                    galaxyRepository.save(galaxy);
-                });
+//        service.findAll().
+//                forEach((galaxy) -> {
+//                    //Add 2 days for leap years
+//                    Collection<ForecastHistory> forecasts = new ArrayList<>();
+//                    for (int i = 0; i < (365 * 10 + 2); i++) {
+//                        try {
+//                            if (i % batchSize == 0) {
+//                                // Flush a batch of inserts and release memory.
+//                                entityManager.flush();
+//                                entityManager.clear();
+//                            }
+//                            persistOrMerge(service.avanceDay(galaxy.getId()));
+//                        } catch (ApiException ex) {
+//                            LOGGER.error(messages.get("proceso.faltanplanetas"), ex);
+//                        }
+//                    }
+//                    galaxyRepository.save(galaxy);
+//                });
 
     }
 
