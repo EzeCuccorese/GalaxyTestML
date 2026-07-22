@@ -49,7 +49,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
     @Override
     public Galaxy addPlanet(Long galaxyId, String namePlanet, Double distanceToSun, Double angularVelocity,
             Boolean rotation) throws ApiException {
-        Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+        Galaxy galaxy = galaxyId.equals(-1L) ? (this.findAll().isEmpty() ? null : this.findAll().get(0)) : galaxySystemRepository.findById(galaxyId).orElse(null);
         if (galaxy == null) {
             throw new GalaxyNotFoundException();
         }
@@ -73,7 +73,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
     @Override
     public ForecastHistory avanceDay(Long galaxyId) throws ApiException {
-        Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+        Galaxy galaxy = galaxyId.equals(-1L) ? (this.findAll().isEmpty() ? null : this.findAll().get(0)) : galaxySystemRepository.findById(galaxyId).orElse(null);
         if (galaxy == null) {
             throw new GalaxyNotFoundException();
         }
@@ -103,7 +103,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
     @Override
     public ForecastHistory findForecastHistory(Integer day, Long galaxyId) throws ApiException {
-        Galaxy galaxy = galaxyId.equals(-1L) ? this.findAll().get(0) : galaxySystemRepository.findOne(galaxyId);
+        Galaxy galaxy = galaxyId.equals(-1L) ? (this.findAll().isEmpty() ? null : this.findAll().get(0)) : galaxySystemRepository.findById(galaxyId).orElse(null);
         if (galaxy == null) {
             throw new GalaxyNotFoundException();
         }
@@ -208,7 +208,7 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
             }).forEach((forecast) -> {
                 LOGGER.info("Cambiando clima del día : " + forecast.getDayNumber());
                 forecast.setWeather(Weather.RAINS);
-                forecastRepository.save(forecasts);
+                forecastRepository.saveAll(forecasts);
             });
         }
 

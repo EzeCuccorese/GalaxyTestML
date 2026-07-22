@@ -3,7 +3,7 @@ package com.cuccorese.galaxy;
 import com.cuccorese.galaxy.config.Messages;
 import com.cuccorese.galaxy.domain.Coordinate;
 import com.cuccorese.galaxy.service.GalaxySystemService;
-import javax.transaction.Transactional;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;

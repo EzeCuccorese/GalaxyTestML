@@ -1,7 +1,7 @@
 package com.cuccorese.galaxy.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
