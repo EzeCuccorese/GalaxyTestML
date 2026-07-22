@@ -1,7 +1,14 @@
 package com.cuccorese.galaxy.service.impl;
 
-import com.cuccorese.galaxy.domain.*;
-import com.cuccorese.galaxy.exceptions.*;
+import com.cuccorese.galaxy.domain.Coordinate;
+import com.cuccorese.galaxy.domain.ForecastHistory;
+import com.cuccorese.galaxy.domain.Galaxy;
+import com.cuccorese.galaxy.domain.Planet;
+import com.cuccorese.galaxy.domain.Star;
+import com.cuccorese.galaxy.domain.Weather;
+import com.cuccorese.galaxy.exceptions.FullGalaxyException;
+import com.cuccorese.galaxy.exceptions.GalaxyNotFoundException;
+import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.repository.ForecastHistoryRepository;
 import com.cuccorese.galaxy.repository.GalaxySystemRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,6 +25,8 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyDouble;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -134,15 +143,15 @@ class GalaxySystemServiceImplTest {
 
     @Test
     void testAvanceDay_Success_WithRotationBranchCoverage() throws Exception {
-        // Planet 1: rotation=true, initial angle 0 -> moves +370 to test while (angle > 360)
+        // Planet 1: rotation=true, initial angle 0 -> moves +370 to test modulo 360 wrap
         Planet p1 = new Planet("P1", 500.0, new Coordinate(500.0, 0.0), 370.0, true);
         p1.setAnglePosition(0.0);
 
-        // Planet 2: rotation=false, initial angle 0 -> moves -20 to test while (angle < 0)
+        // Planet 2: rotation=false, initial angle 0 -> moves -20 to test modulo 360 negative wrap
         Planet p2 = new Planet("P2", 1000.0, new Coordinate(1000.0, 0.0), 20.0, false);
         p2.setAnglePosition(0.0);
 
-        // Planet 3: rotation=true, angle 0 -> moves +10 (while angle > 360 is false initially)
+        // Planet 3: rotation=true, angle 0 -> moves +10
         Planet p3 = new Planet("P3", 2000.0, new Coordinate(2000.0, 0.0), 10.0, true);
         p3.setAnglePosition(0.0);
 
@@ -162,7 +171,6 @@ class GalaxySystemServiceImplTest {
 
     @Test
     void testAvanceDay_Success_RotationFalse_NoWrap() throws Exception {
-        // Planet with rotation=false, initial angle 100 -> moves -10 to 90 (while angle < 0 is false initially)
         Planet p1 = new Planet("P1", 500.0, new Coordinate(500.0, 0.0), 10.0, false);
         p1.setAnglePosition(100.0);
         Planet p2 = new Planet("P2", 1000.0, new Coordinate(1000.0, 0.0), 10.0, true);
@@ -206,15 +214,15 @@ class GalaxySystemServiceImplTest {
     }
 
     @Test
-    void testFindForecastHistory_DayNotFound() {
+    void testFindForecastHistory_MissingPlanets_WhenNotInRepository() {
         when(galaxySystemRepository.findById(1L)).thenReturn(Optional.of(sampleGalaxy));
         when(forecastRepository.findByGalaxyIdAndDayNumberEquals(1L, 5)).thenReturn(null);
 
-        assertThrows(DayNotFoundException.class, () -> service.findForecastHistory(5, 1L));
+        assertThrows(MissingPlanetsException.class, () -> service.findForecastHistory(5, 1L));
     }
 
     @Test
-    void testFindForecastHistory_Success() throws Exception {
+    void testFindForecastHistory_SuccessFromRepository() throws Exception {
         ForecastHistory fh = new ForecastHistory();
         fh.setDayNumber(5);
         fh.setWeather(Weather.DROUGHT);
@@ -226,6 +234,107 @@ class GalaxySystemServiceImplTest {
 
         assertNotNull(result);
         assertEquals(Weather.DROUGHT, result.getWeather());
+    }
+
+    @Test
+    void testFindForecastHistory_CalculatesDynamically_WhenNotInRepository() throws Exception {
+        Planet p1 = new Planet("P1", 500.0, new Coordinate(500.0, 0.0), 1.0, true);
+        p1.setAnglePosition(0.0);
+        Planet p2 = new Planet("P2", 1000.0, new Coordinate(1000.0, 0.0), 2.0, false);
+        p2.setAnglePosition(0.0);
+        Planet p3 = new Planet("P3", 2000.0, new Coordinate(2000.0, 0.0), 5.0, true);
+        p3.setAnglePosition(0.0);
+
+        sampleGalaxy.getPlanets().add(p1);
+        sampleGalaxy.getPlanets().add(p2);
+        sampleGalaxy.getPlanets().add(p3);
+
+        when(galaxySystemRepository.findById(1L)).thenReturn(Optional.of(sampleGalaxy));
+        when(forecastRepository.findByGalaxyIdAndDayNumberEquals(1L, 0)).thenReturn(null);
+
+        ForecastHistory result = service.findForecastHistory(0, 1L);
+
+        assertNotNull(result);
+        assertEquals(0, result.getDayNumber());
+        assertEquals(Weather.DROUGHT, result.getWeather());
+        verify(forecastRepository, never()).save(any());
+    }
+
+    @Test
+    void testFindForecastHistory_CalculatesDynamically_HeavyRainsAndOptimalConditionsBranches() throws Exception {
+        // Test closed-form dynamic calculation for triangle/heavy rain condition (equilateral triangle around origin)
+        // With rotation=false on p2 to cover targetAngle < 0 branch in calculatePlanetCoordinateForDay
+        Planet p1 = new Planet("P1", 100.0, new Coordinate(0.0, 100.0), 0.0, true);
+        p1.setAnglePosition(90.0);
+        Planet p2 = new Planet("P2", 100.0, new Coordinate(-86.60254037844386, -50.0), 10.0, false);
+        p2.setAnglePosition(0.0); // day 15 will make targetAngle = 0 - 150 = -150 -> 210
+        Planet p3 = new Planet("P3", 100.0, new Coordinate(86.60254037844386, -50.0), 0.0, true);
+        p3.setAnglePosition(330.0);
+
+        sampleGalaxy.getPlanets().add(p1);
+        sampleGalaxy.getPlanets().add(p2);
+        sampleGalaxy.getPlanets().add(p3);
+
+        when(galaxySystemRepository.findById(1L)).thenReturn(Optional.of(sampleGalaxy));
+        when(forecastRepository.findByGalaxyIdAndDayNumberEquals(1L, 15)).thenReturn(null);
+        when(forecastRepository.findMaxPerimetres(eq(1L), anyDouble())).thenReturn(Collections.emptyList());
+
+        ForecastHistory result = service.findForecastHistory(15, 1L);
+
+        assertNotNull(result);
+        assertEquals(15, result.getDayNumber());
+        assertEquals(Weather.HEAVY_RAINS, result.getWeather());
+
+        // Test closed-form dynamic calculation for RAINS when a larger perimeter exists in repository
+        ForecastHistory higherFh = new ForecastHistory();
+        higherFh.setPerimetre(1000.0);
+        when(forecastRepository.findMaxPerimetres(eq(1L), anyDouble())).thenReturn(List.of(higherFh));
+
+        ForecastHistory rainsResult = service.findForecastHistory(15, 1L);
+        assertNotNull(rainsResult);
+        assertEquals(Weather.RAINS, rainsResult.getWeather());
+
+        // Test optimal conditions closed-form branch (3 collinear points on secant line X = 5, not aligned with sun)
+        Planet op1 = new Planet("P1", 5.0, new Coordinate(5.0, 0.0), 0.0, true);
+        op1.setAnglePosition(0.0);
+        Planet op2 = new Planet("P2", 10.0, new Coordinate(5.0, 8.660254037844386), 0.0, true);
+        op2.setAnglePosition(60.0);
+        Planet op3 = new Planet("P3", 10.0, new Coordinate(5.0, -8.660254037844386), 0.0, true);
+        op3.setAnglePosition(300.0);
+
+        Galaxy opGalaxy = new Galaxy("MilkyWay2", sampleSun, List.of(op1, op2, op3));
+        opGalaxy.setId(2L);
+
+        when(galaxySystemRepository.findById(2L)).thenReturn(Optional.of(opGalaxy));
+        when(forecastRepository.findByGalaxyIdAndDayNumberEquals(2L, 20)).thenReturn(null);
+
+        ForecastHistory opResult = service.findForecastHistory(20, 2L);
+
+        assertNotNull(opResult);
+        assertEquals(20, opResult.getDayNumber());
+        assertEquals(Weather.OPTIMAL_CONDITIONS, opResult.getWeather());
+    }
+
+    @Test
+    void testFindForecastHistory_CalculatesDynamically_NoWeatherConditionMet() throws Exception {
+        Planet p1 = new Planet("P1", 1.0, new Coordinate(1.0, 1.0), 0.0, true);
+        p1.setAnglePosition(45.0);
+        Planet p2 = new Planet("P2", 2.0, new Coordinate(2.0, 1.0), 0.0, true);
+        p2.setAnglePosition(26.565);
+        Planet p3 = new Planet("P3", 1.0, new Coordinate(1.0, 0.0), 0.0, true);
+        p3.setAnglePosition(0.0);
+
+        Galaxy noWeatherGalaxy = new Galaxy("MilkyWay3", sampleSun, List.of(p1, p2, p3));
+        noWeatherGalaxy.setId(3L);
+
+        when(galaxySystemRepository.findById(3L)).thenReturn(Optional.of(noWeatherGalaxy));
+        when(forecastRepository.findByGalaxyIdAndDayNumberEquals(3L, 5)).thenReturn(null);
+
+        ForecastHistory result = service.findForecastHistory(5, 3L);
+
+        assertNotNull(result);
+        assertEquals(5, result.getDayNumber());
+        assertNull(result.getWeather());
     }
 
     @Test
@@ -247,8 +356,6 @@ class GalaxySystemServiceImplTest {
 
     @Test
     void testSetWeather_NoWeatherConditionMet() throws Exception {
-        // 3 planets forming triangle that does NOT contain sun
-        // p1=(1, 1), p2=(2, 1), p3 added at distance 1.0 -> (1, 0)
         Planet p1 = new Planet("P1", 1.0, new Coordinate(1.0, 1.0), 0.0, true);
         Planet p2 = new Planet("P2", 2.0, new Coordinate(2.0, 1.0), 0.0, true);
 
@@ -285,7 +392,7 @@ class GalaxySystemServiceImplTest {
     }
 
     @Test
-    void testSetWeather_HeavyRains_MaxPerimeter_WithMixedForecastList() throws Exception {
+    void testSetWeather_HeavyRains_MaxPerimeter_WithoutRetroactiveMutation() throws Exception {
         Planet p1 = new Planet("P1", 100.0, new Coordinate(-50.0, 100.0), 0.0, true);
         Planet p2 = new Planet("P2", 100.0, new Coordinate(-50.0, -100.0), 0.0, true);
 
@@ -309,9 +416,9 @@ class GalaxySystemServiceImplTest {
         service.addPlanet(1L, "P3", 100.0, 0.0, true);
 
         assertEquals(Weather.HEAVY_RAINS, sampleGalaxy.getActualWeather());
-        assertEquals(Weather.RAINS, oldHeavyRainFh.getWeather());
+        assertEquals(Weather.HEAVY_RAINS, oldHeavyRainFh.getWeather()); // Unchanged - no retroactive mutation!
         assertEquals(Weather.DROUGHT, oldDroughtFh.getWeather()); // Unchanged
-        verify(forecastRepository).saveAll(anyList());
+        verify(forecastRepository, never()).saveAll(anyList()); // No retroactive DB mutation!
     }
 
     @Test

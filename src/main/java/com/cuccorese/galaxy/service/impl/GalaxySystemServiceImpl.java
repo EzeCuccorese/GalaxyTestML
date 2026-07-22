@@ -1,17 +1,15 @@
 package com.cuccorese.galaxy.service.impl;
 
-import com.cuccorese.galaxy.exceptions.ApiException;
-import com.cuccorese.galaxy.exceptions.DayNotFoundException;
-import com.cuccorese.galaxy.exceptions.FullGalaxyException;
-import com.cuccorese.galaxy.exceptions.GalaxyNotFoundException;
-import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.domain.Coordinate;
+import com.cuccorese.galaxy.domain.ForecastHistory;
 import com.cuccorese.galaxy.domain.Galaxy;
 import com.cuccorese.galaxy.domain.Planet;
 import com.cuccorese.galaxy.domain.Star;
 import com.cuccorese.galaxy.domain.Weather;
-import com.cuccorese.galaxy.domain.ForecastHistory;
-import com.cuccorese.galaxy.process.GalaxySystemScheduledTasks;
+import com.cuccorese.galaxy.exceptions.ApiException;
+import com.cuccorese.galaxy.exceptions.FullGalaxyException;
+import com.cuccorese.galaxy.exceptions.GalaxyNotFoundException;
+import com.cuccorese.galaxy.exceptions.MissingPlanetsException;
 import com.cuccorese.galaxy.repository.ForecastHistoryRepository;
 import com.cuccorese.galaxy.repository.GalaxySystemRepository;
 import com.cuccorese.galaxy.service.GalaxySystemService;
@@ -109,32 +107,75 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
         }
         ForecastHistory forecastHistory
                 = forecastRepository.findByGalaxyIdAndDayNumberEquals(galaxy.getId(), day);
-        if (forecastHistory == null) {
-            throw new DayNotFoundException();
+        if (forecastHistory != null) {
+            return forecastHistory;
         }
-        return forecastHistory;
+
+        if (galaxy.getPlanets().size() != 3) {
+            throw new MissingPlanetsException();
+        }
+
+        return calculateForecastForDay(galaxy, day);
     }
 
     /**
-     * Move the planet in degrees.
+     * Move the planet in degrees using modulo 360 arithmetic.
      *
      * @param planet
      */
     private void movePlanet(Planet planet) {
-        if (planet.getRotation()) {
+        double delta = planet.getRotation() ? planet.getAngularVelocity() : -planet.getAngularVelocity();
+        double newAngle = (planet.getAnglePosition() + delta) % 360.0;
+        if (newAngle < 0) {
+            newAngle += 360.0;
+        }
+        planet.setAnglePosition(newAngle);
+    }
 
-            planet.setAnglePosition(planet.getAnglePosition() + planet.getAngularVelocity());
+    /**
+     * Closed-form O(1) weather calculation for arbitrary day without DB mutation.
+     */
+    private ForecastHistory calculateForecastForDay(Galaxy galaxy, Integer day) {
+        Coordinate coordinate1 = calculatePlanetCoordinateForDay(galaxy.getPlanets().get(0), day, galaxy);
+        Coordinate coordinate2 = calculatePlanetCoordinateForDay(galaxy.getPlanets().get(1), day, galaxy);
+        Coordinate coordinate3 = calculatePlanetCoordinateForDay(galaxy.getPlanets().get(2), day, galaxy);
+        Coordinate coordinateSun = galaxy.getSun().getCoordinate();
 
-            while (planet.getAnglePosition() > 360) {
-                planet.setAnglePosition(planet.getAnglePosition() - 360);
-            }
-        } else {
-            planet.setAnglePosition(planet.getAnglePosition() - planet.getAngularVelocity());
+        Double perimeter = 0.0;
+        Weather weather = null;
 
-            while (planet.getAnglePosition() < 0) {
-                planet.setAnglePosition(planet.getAnglePosition() + 360);
+        if (GeometryUtils.threeCollinearPoints(coordinate1, coordinate2, coordinate3) && GeometryUtils.
+                threeCollinearPoints(coordinate1, coordinate2, coordinateSun)) {
+            weather = Weather.DROUGHT;
+        } else if (GeometryUtils.threeCollinearPoints(coordinate1, coordinate2, coordinate3)) {
+            weather = Weather.OPTIMAL_CONDITIONS;
+        } else if (GeometryUtils.isSunIntoTheTriangle(coordinate1, coordinate2, coordinate3, coordinateSun)) {
+            perimeter = GeometryUtils.calculatePerimeter(coordinate1, coordinate2, coordinate3);
+            if (isMaxPerimetre(galaxy, perimeter)) {
+                weather = Weather.HEAVY_RAINS;
+            } else {
+                weather = Weather.RAINS;
             }
         }
+
+        ForecastHistory forecastHistory = new ForecastHistory();
+        forecastHistory.setDayNumber(day);
+        forecastHistory.setPerimetre(perimeter);
+        forecastHistory.setWeather(weather);
+        forecastHistory.setGalaxy(galaxy);
+        return forecastHistory;
+    }
+
+    private Coordinate calculatePlanetCoordinateForDay(Planet planet, Integer day, Galaxy galaxy) {
+        long deltaDays = (long) day - galaxy.getActualDay();
+        double delta = (planet.getRotation() ? planet.getAngularVelocity() : -planet.getAngularVelocity()) * deltaDays;
+        double targetAngle = (planet.getAnglePosition() + delta) % 360.0;
+        if (targetAngle < 0) {
+            targetAngle += 360.0;
+        }
+        Coordinate coord = new Coordinate();
+        GeometryUtils.moveTheCirclePoint(coord, planet.getDistanceToSun(), targetAngle, galaxy.getSun().getCoordinate());
+        return coord;
     }
 
     /**
@@ -189,8 +230,10 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
 
     /**
      * Check if the triangle formed is the one with the highest perimeter.
+     * Preserves historical integrity by avoiding retroactive mutations.
      *
      * @param galaxy
+     * @param perimeter
      *
      * @return true/false
      */
@@ -201,15 +244,6 @@ public class GalaxySystemServiceImpl implements GalaxySystemService {
             if (forecasts.get(0).getPerimetre() > perimeter) {
                 return Boolean.FALSE;
             }
-
-            forecasts.stream().filter((forecast) -> {
-                LOGGER.info("Clima actual: " + forecast.getWeather());
-                return (forecast.getWeather() == Weather.HEAVY_RAINS);
-            }).forEach((forecast) -> {
-                LOGGER.info("Cambiando clima del día : " + forecast.getDayNumber());
-                forecast.setWeather(Weather.RAINS);
-                forecastRepository.saveAll(forecasts);
-            });
         }
 
         return Boolean.TRUE;
