@@ -13,6 +13,8 @@ import com.cuccorese.galaxy.domain.Coordinate;
  */
 public class GeometryUtils {
 
+    public static final double EPSILON = 1e-3;
+
     /**
      * Calculate the distance from two points.
      *
@@ -27,23 +29,16 @@ public class GeometryUtils {
     }
 
     /**
-     * Check if three points are collinear to each other.
+     * Check if three points are collinear to each other using triangle area cross product tolerance.
      *
-     * @param pA
-     * @param pB
-     * @param pC
+     * @param pA point A
+     * @param pB point B
+     * @param pC point C
      *
      * @return true/false
      */
     public static Boolean threeCollinearPoints(Coordinate pA, Coordinate pB, Coordinate pC) {
-        double distanceAC = distanceBetweenTwoPoints(pA, pC);
-        double distanceAB = distanceBetweenTwoPoints(pA, pB);
-        double distanceBC = distanceBetweenTwoPoints(pB, pC);
-        double maxDistance = Math.max(distanceAC, Math.max(distanceAB, distanceBC));
-
-        return maxDistance == (distanceAC + distanceAB) ||
-                maxDistance == (distanceAB + distanceBC) ||
-                maxDistance == (distanceAC + distanceBC);
+        return Math.abs(orientationTriangle(pA, pB, pC)) < EPSILON;
     }
 
     /**
@@ -74,8 +69,8 @@ public class GeometryUtils {
     }
 
     /**
-     * Check if the a point is internal in one triangle defined by the pontA, pointB and pointC.
-     *
+     * Check if a point is internal or on the boundary of a triangle defined by pointA, pointB and pointC.
+     * Uses robust boundary epsilon handling.
      *
      * @param pointA
      * @param pointB
@@ -87,22 +82,13 @@ public class GeometryUtils {
     public static Boolean isSunIntoTheTriangle(Coordinate pointA, Coordinate pointB, Coordinate pointC,
             Coordinate intoPoint) {
 
-        // Calculate the orientation of the triangles
-        // pPlanetA-pPlanetB-pPlanetC
-        Double orientationTrianglePlanets = orientationTriangle(pointA, pointB, pointC);
+        double orientationTrianglePlanets = orientationTriangle(pointA, pointB, pointC);
+        double orientationABSun = orientationTriangle(pointA, pointB, intoPoint);
+        double orientationBCSun = orientationTriangle(pointB, pointC, intoPoint);
+        double orientationCASun = orientationTriangle(pointC, pointA, intoPoint);
 
-        // pPlanetA-pPlanetB-sun
-        Double orientationABSun = orientationTriangle(pointA, pointB, intoPoint);
-
-        // pPlanetB-pPlanetC-sun
-        Double orientationBCSun = orientationTriangle(pointB, pointC, intoPoint);
-
-        // pPlanetC-pPlanetA-sun
-        Double orientationCASun = orientationTriangle(pointC, pointA, intoPoint);
-
-        return (orientationTrianglePlanets < 0 && orientationABSun < 0 && orientationBCSun < 0 && orientationCASun < 0) ||
-                (orientationTrianglePlanets >= 0 && orientationABSun >= 0 && orientationBCSun >= 0 &&
-                orientationCASun >= 0);
+        return (orientationTrianglePlanets >= -EPSILON && orientationABSun >= -EPSILON && orientationBCSun >= -EPSILON && orientationCASun >= -EPSILON) ||
+                (orientationTrianglePlanets <= EPSILON && orientationABSun <= EPSILON && orientationBCSun <= EPSILON && orientationCASun <= EPSILON);
     }
 
     /**
@@ -115,7 +101,8 @@ public class GeometryUtils {
      */
     public static void moveTheCirclePoint(Coordinate planetCoordinate, Double radio, Double actualAngle,
             Coordinate centralPoint) {
-        planetCoordinate.setLatitude(radio * Math.sin(Math.toRadians(actualAngle)) + centralPoint.getLatitude());
-        planetCoordinate.setLongitude(radio * Math.cos(Math.toRadians(actualAngle)) + centralPoint.getLongitude());
+        double radians = Math.toRadians(actualAngle);
+        planetCoordinate.setLongitude(centralPoint.getLongitude() + radio * Math.cos(radians));
+        planetCoordinate.setLatitude(centralPoint.getLatitude() + radio * Math.sin(radians));
     }
 }
