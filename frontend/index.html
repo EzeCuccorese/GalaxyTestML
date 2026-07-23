@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferengi Solar Weather Systems - Clean Architecture Dashboard</title>
+  <meta name="description" content="Interactive Solar System Visualizer and Weather Predictor comparison across Java 21, Python 3.14, and TypeScript Clean Architecture.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <div class="brand-title">
+        <span style="font-size: 1.8rem;">🪐</span>
+        <h1>SOLAR WEATHER DASHBOARD</h1>
+        <span class="badge-tag">Clean Architecture</span>
+      </div>
+      <div class="header-status">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span>System Online (3650-Day Orbit)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Grid: Visualizer + API Tester -->
+    <div class="main-grid">
+      
+      <!-- Solar Visualizer Card -->
+      <section class="glass-card">
+        <div class="card-title">
+          <span>🌌</span> 2D Orbital Mechanics & Weather Visualizer
+        </div>
+        
+        <div class="canvas-wrapper">
+          <canvas id="solarCanvas"></canvas>
+        </div>
+
+        <div class="controls-bar">
+          <div class="slider-row">
+            <span class="day-badge" id="dayDisplayBadge">Day: 0</span>
+            <input type="range" id="daySlider" min="0" max="3650" value="0" step="1">
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-primary" id="playBtn">
+              <span id="playIcon">▶</span> <span id="playText">Play Orbit</span>
+            </button>
+            <button class="btn" id="resetBtn">↺ Reset (Day 0)</button>
+            
+            <label for="speedSelect" style="margin-left: auto;">Speed:</label>
+            <select id="speedSelect" class="speed-selector">
+              <option value="1">1x (1 day/step)</option>
+              <option value="5">5x (5 days/step)</option>
+              <option value="15" selected>15x (15 days/step)</option>
+              <option value="30">30x (30 days/step)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Weather Status Banner -->
+        <div class="weather-banner" id="weatherBanner">
+          <div class="weather-info">
+            <span class="weather-icon" id="weatherIcon">☀️</span>
+            <div class="weather-text">
+              <h3 id="weatherTitle">CALCULATING...</h3>
+              <p id="weatherSub">Planetary alignment state</p>
+            </div>
+          </div>
+          <div id="perimeterBadge" style="font-family: var(--font-code); font-size: 0.85rem; color: var(--accent-cyan);"></div>
+        </div>
+      </section>
+
+      <!-- API Tester Card -->
+      <section class="glass-card api-tester">
+        <div class="card-title">
+          <span>⚡</span> Multi-Backend API Tester
+        </div>
+
+        <div class="form-group">
+          <label for="backendSelect">Target Backend Architecture:</label>
+          <select id="backendSelect">
+            <option value="js" selected>Pure JS Client-side Engine (Instant)</option>
+            <option value="java">Java 21 - Spring Boot (Port 8080)</option>
+            <option value="python">Python 3.14 - FastAPI (Port 8000)</option>
+            <option value="node">Node.js - Express (Port 3000)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="apiDayInput">Query Day (d):</label>
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="number" id="apiDayInput" value="0" min="0" max="3650">
+            <button class="btn btn-primary" id="fetchWeatherBtn">GET /clima</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>API Endpoint JSON Output:</label>
+          <div class="json-response" id="jsonOutput">// Click GET /clima or adjust slider to query endpoint</div>
+        </div>
+
+        <button class="btn" id="fetchStatBtn" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+          📊 Trigger GET /clima/stat (10-Year Summary)
+        </button>
+      </section>
+    </div>
+
+    <!-- 10-Year Summary Statistics Section -->
+    <section class="glass-card">
+      <div class="card-title">
+        <span>📈</span> 10-Year Orbital Weather Statistics (3,650 Days)
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card drought">
+          <span class="stat-title">Drought Weather (Sequía)</span>
+          <span class="stat-value" id="statDroughtDays">0 Days</span>
+          <span class="stat-sub" id="statDroughtPeriods">0 distinct periods</span>
+        </div>
+
+        <div class="stat-card rain">
+          <span class="stat-title">Rainy Weather (Lluvia)</span>
+          <span class="stat-value" id="statRainDays">0 Days</span>
+          <span class="stat-sub" id="statRainPeriods">0 distinct periods</span>
+        </div>
+
+        <div class="stat-card peak">
+          <span class="stat-title">Peak Rain Perimeter</span>
+          <span class="stat-value" id="statPeakPerimeter">0 km</span>
+          <span class="stat-sub" id="statPeakDay">Peak on Day 0</span>
+        </div>
+
+        <div class="stat-card optimal">
+          <span class="stat-title">Optimal Pressure & Temp</span>
+          <span class="stat-value" id="statOptimalDays">0 Days</span>
+          <span class="stat-sub" id="statOptimalPeriods">0 distinct periods</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Code Architecture Comparison Viewer -->
+    <section class="glass-card tabs-container">
+      <div class="card-title">
+        <span>🧩</span> Clean Architecture Cross-Language Code Viewer
+      </div>
+
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="domainModel">1. Domain Model</button>
+        <button class="tab-btn" data-tab="domainService">2. Domain Service (Math)</button>
+        <button class="tab-btn" data-tab="batchJob">3. Batch Simulation Job</button>
+        <button class="tab-btn" data-tab="restController">4. REST Controller</button>
+      </div>
+
+      <div class="code-grid">
+        <!-- Java Column -->
+        <div class="code-column">
+          <div class="code-header lang-java">
+            <span>Java 21</span>
+            <span>Spring Boot 3</span>
+          </div>
+          <pre><code id="codeJava"></code></pre>
+        </div>
+
+        <!-- Python Column -->
+        <div class="code-column">
+          <div class="code-header lang-python">
+            <span>Python 3.14</span>
+            <span>FastAPI</span>
+          </div>
+          <pre><code id="codePython"></code></pre>
+        </div>
+
+        <!-- TypeScript Column -->
+        <div class="code-column">
+          <div class="code-header lang-ts">
+            <span>TypeScript</span>
+            <span>Express</span>
+          </div>
+          <pre><code id="codeTS"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ferengi Planetary Alignment Weather Predictor • Clean Architecture Showcase across Java, Python, TypeScript & JS Engine</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="code_snippets.js"></script>
+  <script src="solar_visualizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
