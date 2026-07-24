@@ -2,8 +2,8 @@ package com.cuccorese.galaxy.domain;
 
 import com.cuccorese.galaxy.exceptions.*;
 import com.cuccorese.galaxy.util.errors.*;
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.SerializerProvider;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
@@ -200,9 +200,9 @@ class DomainClassesTest {
     void testHttpStatusCodeSerializer() throws IOException {
         HttpStatusCodeSerializer serializer = new HttpStatusCodeSerializer();
         JsonGenerator generator = mock(JsonGenerator.class);
-        SerializerProvider provider = mock(SerializerProvider.class);
+        SerializationContext context = mock(SerializationContext.class);
 
-        serializer.serialize(HttpStatus.NOT_FOUND, generator, provider);
+        serializer.serialize(HttpStatus.NOT_FOUND, generator, context);
 
         verify(generator).writeNumber(404);
     }

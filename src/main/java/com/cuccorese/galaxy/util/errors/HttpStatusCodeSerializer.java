@@ -4,10 +4,9 @@ import java.io.IOException;
 
 import org.springframework.http.HttpStatus;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.SerializationContext;
 
 /**
  * Serialize {@link HttpStatus} using value instead of name.
@@ -15,11 +14,10 @@ import com.fasterxml.jackson.databind.SerializerProvider;
  * @author Ezequiel
  *
  */
-public class HttpStatusCodeSerializer extends JsonSerializer<HttpStatus> {
+public class HttpStatusCodeSerializer extends ValueSerializer<HttpStatus> {
 
     @Override
-    public void serialize(HttpStatus value, JsonGenerator generator, SerializerProvider serializers)
-            throws IOException, JsonProcessingException {
+    public void serialize(HttpStatus value, JsonGenerator generator, SerializationContext ctxt) {
         generator.writeNumber(value.value());
     }
 }

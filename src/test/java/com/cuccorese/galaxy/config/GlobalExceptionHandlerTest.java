@@ -77,7 +77,7 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void testHandleInvalidMessage() {
-        HttpMessageNotReadableException ex = new HttpMessageNotReadableException("Invalid JSON");
+        HttpMessageNotReadableException ex = new HttpMessageNotReadableException("Invalid JSON", (org.springframework.http.HttpInputMessage) null);
         ResponseEntity<RestError> response = exceptionHandler.handleInvalidMessage(ex, request);
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
@@ -104,7 +104,7 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void testHandleBindingException() {
-        BindException ex = new BindException(new Object(), "target");
+        BindException ex = new BindException(new org.springframework.validation.BeanPropertyBindingResult(new Object(), "target"));
         ResponseEntity<RestError> response = exceptionHandler.handleBindingException(ex, request);
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());

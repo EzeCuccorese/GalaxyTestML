@@ -7,7 +7,7 @@ import com.cuccorese.galaxy.domain.Weather;
 import com.cuccorese.galaxy.dto.AddPlanetRequestDto;
 import com.cuccorese.galaxy.dto.CreateGalaxyRequestDto;
 import com.cuccorese.galaxy.service.GalaxySystemService;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
